@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { Flag, ChevronLeft, ChevronRight } from "lucide-react"
+import { Flag, ChevronLeft, ChevronRight, Send } from "lucide-react"
 
 interface QuestionNavStripProps {
   totalQuestions: number
@@ -11,6 +11,9 @@ interface QuestionNavStripProps {
   flaggedIds: Set<string>
   onSelectIndex: (index: number) => void
   onToggleFlag: (questionId: string) => void
+  /** Quick access to submission from the sticky bar (same action as the main CTA). */
+  onSubmit?: () => void
+  canSubmit?: boolean
 }
 
 export function QuestionNavStrip({
@@ -21,6 +24,8 @@ export function QuestionNavStrip({
   flaggedIds,
   onSelectIndex,
   onToggleFlag,
+  onSubmit,
+  canSubmit = true,
 }: QuestionNavStripProps) {
   const currentId = questionIds[currentIndex]
   const isCurrentFlagged = currentId ? flaggedIds.has(currentId) : false
@@ -96,6 +101,19 @@ export function QuestionNavStrip({
             )
           })}
         </div>
+
+        {onSubmit && (
+          <button
+            type="button"
+            onClick={onSubmit}
+            disabled={!canSubmit}
+            aria-label="Submit exam"
+            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 border border-black bg-black px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-black/85 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Send className="size-3.5" aria-hidden />
+            <span className="hidden sm:inline">Submit</span>
+          </button>
+        )}
       </div>
     </div>
   )

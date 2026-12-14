@@ -230,13 +230,25 @@ export default function ResultPage() {
       <div className="w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
         {/* Top Breadcrumb */}
         <div className="flex items-center justify-between gap-3">
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="size-3.5" />
-            <span>RETURN TO DASHBOARD</span>
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <ArrowLeft className="size-3.5" />
+              <span>RETURN TO DASHBOARD</span>
+            </Link>
+            <Link
+              href={
+                ["LISTENING", "READING", "WRITING", "SPEAKING"].includes(result.testSet.skill)
+                  ? `/skills/${result.testSet.skill.toLowerCase()}`
+                  : "/dashboard"
+              }
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-foreground underline underline-offset-4 hover:text-muted-foreground transition-colors"
+            >
+              <span>PRACTICE AGAIN</span>
+            </Link>
+          </div>
 
           <span className="text-xs font-mono text-muted-foreground truncate">
             EXAM ID: {result.id.slice(0, 8).toUpperCase()}

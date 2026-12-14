@@ -5,8 +5,15 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { AuthShell } from "@/components/auth/auth-shell"
 import { registerSchema, type RegisterFormData } from "@/lib/validations/auth"
 import { apiFetch } from "@/lib/api-client"
@@ -94,24 +101,27 @@ export default function RegisterPage() {
             {errors.email && <p className="mt-1 text-[11px] text-neutral-600">{errors.email.message}</p>}
           </div>
           <div>
-            <div className="flex justify-between">
-              <label htmlFor="reg-password" className="text-xs font-medium">Password</label>
-              <button
-                type="button"
-                onClick={() => setShowPassword((value) => !value)}
-                className="text-[11px] text-neutral-500 hover:text-[#111111]"
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
-            </div>
-            <Input
-              id="reg-password"
-              type={showPassword ? "text" : "password"}
-              autoComplete="new-password"
-              placeholder="At least 8 characters"
-              {...register("password")}
-              className="mt-1 h-10 border-black/10 bg-white text-sm text-[#111111] placeholder:text-neutral-400"
-            />
+            <label htmlFor="reg-password" className="text-xs font-medium">Password</label>
+            <InputGroup className="mt-1 h-10 border-black/10 bg-white">
+              <InputGroupInput
+                id="reg-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                placeholder="At least 8 characters"
+                {...register("password")}
+                className="h-10 text-sm text-[#111111] placeholder:text-neutral-400"
+              />
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  size="icon-xs"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((value) => !value)}
+                >
+                  {showPassword ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
             {errors.password && <p className="mt-1 text-[11px] text-neutral-600">{errors.password.message}</p>}
           </div>
           <div>

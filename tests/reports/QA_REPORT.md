@@ -88,3 +88,30 @@ No horizontal overflow and all key controls on screen at 1440×1000, 1366×768, 
 **1 documented failure** (certificate milestone) caused by a dev-environment AI run interruption; the designed recovery path was verified.
 
 **Deployment:** Cloudflare Worker `speakio-web` deployed — https://speakio-web.speakio.workers.dev (version `f3b61c47`), verified live: `/` 200, `/login` 200, API proxy `/health` 200.
+
+---
+
+# FOLLOW-UP ROUND — learner-flow hardening
+
+After the first report, the learner flow was reviewed end to end and further improved and re-verified.
+
+## Changes
+
+- **Auth forms:** unified show/hide password toggles (eye control inside the field) on sign-in, registration and reset-password using the shadcn `InputGroup` composition.
+- **Exam room:** sticky question navigator now carries a quick **Submit** action, so submission is always reachable without scrolling to the bottom; the submit bar shows an explicit unanswered warning with **Review first unanswered**; responsive header wraps instead of clipping on phones.
+- **Dashboard:** "Start Practice" now targets the learner's weakest skill when one is known.
+- **Results:** a **Practice again** link drops the learner straight into the same skill hub.
+- **Design system:** all remaining oversized radii removed across the app and every shadcn primitive (only true circles remain), and the Button scale was normalized to one 4px-based system with clean borders.
+
+## Re-verification
+
+| Suite | Result |
+|---|---|
+| 01-auth, 02-navigation, 04-exam, 10-gaps, 12-exam-responsive | 25 tests: 24 passed, 1 failed on a strict-mode selector during a transient backend warm-up → selector fixed → re-run passed |
+| 07-responsive | re-run after the design changes |
+| Backend API E2E | PASS 23/23 |
+| Frontend unit / Backend unit | PASS 16/16 · PASS 20/20 |
+
+## Additional finding
+
+The milestone test's writing AI run was orphaned by a dev watcher restart. The recovery service released it (`AgentRun` → FAILED) and the attempt returned to SUBMITTED for retry/rescore, which is the designed behavior. No production code change was required; the spec stays for a rerun on a stable server.

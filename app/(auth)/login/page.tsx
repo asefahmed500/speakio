@@ -5,8 +5,15 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { AuthShell } from "@/components/auth/auth-shell"
 import { loginSchema, type LoginFormData } from "@/lib/validations/auth"
 import { apiFetch } from "@/lib/api-client"
@@ -23,6 +30,7 @@ function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [serverError, setServerError] = useState<string | null>(null)
+  const [showPassword, setShowPassword] = useState(false)
   const clearEmailDraft = useAuthUiStore((s) => s.clearEmailDraft)
 
   const {
@@ -102,14 +110,26 @@ function LoginForm() {
         </div>
         <div>
           <label htmlFor="login-password" className="text-xs font-medium">Password</label>
-          <Input
-            id="login-password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="••••••••"
-            {...register("password")}
-            className="mt-1 h-10 border-black/10 bg-white text-sm"
-          />
+          <InputGroup className="mt-1 h-10 border-black/10 bg-white">
+            <InputGroupInput
+              id="login-password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              placeholder="••••••••"
+              {...register("password")}
+              className="h-10 text-sm"
+            />
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton
+                size="icon-xs"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword((v) => !v)}
+              >
+                {showPassword ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
+              </InputGroupButton>
+            </InputGroupAddon>
+          </InputGroup>
           {errors.password && <p className="mt-1 text-[11px] text-neutral-600">{errors.password.message}</p>}
         </div>
         <Button

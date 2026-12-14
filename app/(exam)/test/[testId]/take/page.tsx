@@ -922,6 +922,8 @@ export default function TakeTestPage() {
           flaggedIds={flaggedIds}
           onSelectIndex={selectQuestion}
           onToggleFlag={toggleFlag}
+          onSubmit={() => void doSubmit(false)}
+          canSubmit={canSubmit && !isSubmitting}
         />
       )}
     </div>

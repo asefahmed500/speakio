@@ -173,7 +173,7 @@ export default function DashboardPage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <ButtonLink href="/skills/listening" size="lg">
+            <ButtonLink href={stats?.weakestSkill ? `/skills/${stats.weakestSkill.toLowerCase()}` : "/skills/listening"} size="lg">
               Start Practice
               <ArrowRight data-icon="inline-end" />
             </ButtonLink>

@@ -6,8 +6,14 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
+import { Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { AuthShell } from "@/components/auth/auth-shell"
 import { apiFetch } from "@/lib/api-client"
 
@@ -27,6 +33,8 @@ function ResetForm() {
   const searchParams = useSearchParams()
   const token = searchParams.get("token") ?? ""
   const [serverError, setServerError] = useState<string | null>(null)
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
   const {
     register,
     handleSubmit,
@@ -78,25 +86,49 @@ function ResetForm() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3" noValidate>
         <div>
           <label htmlFor="rp-password" className="text-xs font-medium">New password</label>
-          <Input
-            id="rp-password"
-            type="password"
-            autoComplete="new-password"
-            placeholder="At least 8 characters"
-            {...register("password")}
-            className="mt-1 h-10 border-black/10 bg-white text-sm text-[#111111] placeholder:text-neutral-400"
-          />
+          <InputGroup className="mt-1 h-10 border-black/10 bg-white">
+            <InputGroupInput
+              id="rp-password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
+              placeholder="At least 8 characters"
+              {...register("password")}
+              className="h-10 text-sm text-[#111111] placeholder:text-neutral-400"
+            />
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton
+                size="icon-xs"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword((v) => !v)}
+              >
+                {showPassword ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
+              </InputGroupButton>
+            </InputGroupAddon>
+          </InputGroup>
           {errors.password && <p className="mt-1 text-[11px] text-neutral-600">{errors.password.message}</p>}
         </div>
         <div>
           <label htmlFor="rp-confirm" className="text-xs font-medium">Confirm password</label>
-          <Input
-            id="rp-confirm"
-            type="password"
-            autoComplete="new-password"
-            {...register("confirm")}
-            className="mt-1 h-10 border-black/10 bg-white text-sm text-[#111111]"
-          />
+          <InputGroup className="mt-1 h-10 border-black/10 bg-white">
+            <InputGroupInput
+              id="rp-confirm"
+              type={showConfirm ? "text" : "password"}
+              autoComplete="new-password"
+              {...register("confirm")}
+              className="h-10 text-sm text-[#111111]"
+            />
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton
+                size="icon-xs"
+                aria-label={showConfirm ? "Hide password confirmation" : "Show password confirmation"}
+                aria-pressed={showConfirm}
+                onClick={() => setShowConfirm((v) => !v)}
+              >
+                {showConfirm ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
+              </InputGroupButton>
+            </InputGroupAddon>
+          </InputGroup>
           {errors.confirm && <p className="mt-1 text-[11px] text-neutral-600">{errors.confirm.message}</p>}
         </div>
         <Button

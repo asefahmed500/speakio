@@ -62,7 +62,7 @@ test.describe("AUTH — registration, login, session, logout", () => {
     await page.locator("#login-email").fill("admin@speakio.com");
     await page.locator("#login-password").fill("DefinitelyWrong123!");
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
-    const alert = page.getByRole("alert");
+    const alert = page.locator('p[role="alert"]');
     await expect(alert).toBeVisible({ timeout: 30_000 });
     await expect(page).toHaveURL(/\/login/);
     await shot(page, "auth-login-invalid");
