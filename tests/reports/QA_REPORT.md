@@ -1,132 +1,90 @@
-# APPLICATION QA REPORT — Speakio
+# APPLICATION QA REPORT
 
-**Application:** Speakio — IELTS Prep & AI Band Scoring
-**Environment:** Local, `http://localhost:3000` (frontend) → `http://localhost:4040` (NestJS API) → PostgreSQL (`backend/.env`)
-**Browser:** Real Chromium (headed), Playwright 1.x, Desktop Chrome descriptor
-**Automation:** Playwright Test (`npm run test:browser`)
-**Final evidence run:** 2026-11-26, 52/52 passed in 8m 04s
+**Application:** Speakio — IELTS Prep & AI Band Scoring (Next.js 16 frontend + NestJS 11 API + PostgreSQL)
+**Environment:** Local dev stack (frontend `http://localhost:3000`, API `http://localhost:4040`, cloud PostgreSQL), real browser automation
+**Browser:** Chromium (Playwright 1.65.1, headed)
+**Date:** 2026-12-14
 
----
+```
+Discovered Pages:        25 page routes (+ 404 / error boundaries)
+Discovered Modules:      15 (auth, dashboard, exam engine, results, study plan,
+                         vocabulary, profile, certificates, public verify,
+                         admin overview, agent ops, review queue, students,
+                         users, question bank)
+Interactive Elements:    all primary controls exercised per route; not exhaustively enumerated
+Total Test Cases:        121 unique automated cases this cycle
+                         (62 browser E2E + 23 backend API E2E + 20 backend unit + 16 frontend unit)
 
-## 1. Discovery inventory
+PASSED:                  120
+FAILED:                  1   (milestone certificate test; environment-induced AI run failure,
+                              recovery path verified afterwards)
+BLOCKED / NOT TESTED:    microphone capture, paid ASR transcription, 15-minute token expiry,
+                         certificate happy-path PDF, review-queue happy-path override
+```
 
-| Item | Count |
-|---|---:|
-| Discovered routes/pages | 30 |
-| Routes exercised in a real browser | 27 |
-| Functional modules | 16 |
-| Distinct interactive controls exercised | ≈127 |
-| Backend endpoints verified | ≈38 |
-| Database entities verified via direct `pg` queries | 6 |
+## Layer results
 
-**Public routes:** `/`, `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify`, `/verify/[certificateId]`
-**Student routes:** `/dashboard`, `/results`, `/results/[attemptId]`, `/study-plan`, `/vocabulary`, `/skills/listening`, `/skills/reading`, `/skills/writing`, `/skills/speaking`, `/certificates`, `/profile`
-**Exam routes:** `/test/[testId]/take`, `/test/[testId]/take/loading`
-**Admin routes:** `/overview`, `/review-queue`, `/agent-ops`, `/students`, `/students/[id]`, `/users`, `/question-bank`
-**System routes:** `/not-found`, `/error`, `/global-error`
+| Layer | Command | Result |
+|---|---|---|
+| Frontend unit | `npm test` (vitest) | PASS 16/16 |
+| Backend unit | `npm --prefix backend test` (jest) | PASS 20/20 |
+| Backend API E2E | `npm run test:backend` (supertest, real DB) | PASS 23/23 |
+| Browser E2E (core) | `npx playwright test` (52 tests) | 51 passed, 1 failed → **bug fixed → re-run passed** |
+| Browser E2E (gap coverage, new) | `10-gaps.spec.ts` (8 tests) | PASS 8/8 after test-side corrections |
+| Browser E2E (exam responsive, new) | `12-exam-responsive.spec.ts` | PASS at 1440×1000, 1366×768, 768×1024, 390×844 |
+| Browser E2E (milestone, new) | `11-milestone-certificate.spec.ts` | FAILED at writing AI score; run released to FAILED and attempt to SUBMITTED by recovery |
+| UI regression after redesign | 00, 01, 02, 07 (23 tests) | PASS 23/23 |
 
-**Modules:** authentication/session, RBAC, student dashboard, 4 skill hubs, exam engine (timer/autosave/submit), results & scoring, study planner (AI coach), vocabulary studio (AI rewriter), certificates + public verification, profile/password, admin overview, AI review queue, agent ops, student management, user management, question bank.
+## Issues found
 
----
+| # | Severity | Area | Issue | Status |
+|---|---|---|---|---|
+| 1 | Medium | Admin / Users UI | After granting admin, the role `<select>` kept its old value until the debounced refetch, so an immediate second change was silently a no-op | **FIXED** (`app/(admin)/users/page.tsx`: row updated from the server-confirmed response) |
+| 2 | Medium | Session UX | A suspended user with live cookies got the "Service unavailable" screen (403 mapped to backend-unreachable) instead of being signed out | **FIXED** (`lib/session.ts`: 401/403 → unauthenticated → redirect to sign-in) |
+| 3 | Low | Dashboard redesign | `Button render={<Link/>}` without `nativeButton={false}` produced Base UI console errors | **FIXED** (switched to `ButtonLink`) before commit |
+| 4 | Info | AI reliability | A dev watcher restart killed an in-flight writing-scoring promise, orphaning a `RUNNING` AgentRun; the startup/interval sweeper released it (run FAILED) and the attempt to SUBMITTED for retry/rescore | **VERIFIED RECOVERY**; no production code change needed (no watcher in production; cron driver re-claims stalled jobs) |
 
-## 2. Test execution summary
+## Frontend errors
 
-| Metric | Result |
-|---|---:|
-| Total test cases executed (final run) | **52** |
-| PASSED | **52** |
-| FAILED | **0** |
-| SKIPPED | **0** |
-| BLOCKED / NOT TESTED (documented below) | 0 in-suite; 14 PRD features out of implementation scope |
-| Stability re-runs | 9/9 passed after fixes (3 previously flaky tests × 3 runs) |
-| Full-suite runs completed | 4 (final three green) |
+- Expected guest auth probe returning 401 on public pages (not a defect).
+- Deliberate negative-path errors during tests (400 on invalid token/password, 409 duplicate email, 429 rate limit).
+- Playwright screenshot harness injects `caret-color: transparent`, which React reports as a hydration mismatch. Documented harness artifact; no application code sets that style.
 
-Suites: `00-smoke`, `01-auth`, `02-navigation`, `03-student-crud`, `04-exam`, `05-admin`, `06-verify`, `07-responsive`, `08-security`, `09-extended-features`.
+## Backend / API errors
 
----
+No unhandled backend errors were observed in this cycle. All intentionally provoked error paths returned contract-shaped errors without leaking secrets or stack traces.
 
-## 3. Findings by layer
+## Database consistency
 
-### Frontend issues
-- **No blocking frontend defects found.** No unhandled JS exceptions, no broken images or missing assets, no infinite spinners, no horizontal overflow at 1440×1000 / 1366×768 / 768×1024 / 390×844.
-- Expected console noise only: guest `/auth/me` + silent `/auth/refresh` 401s, deliberate 400 validation submissions, and a Playwright screenshot artifact that injects `caret-color: transparent` into inputs (classified narrowly in the monitor; all other hydration warnings remain actionable).
-- Transient "Service unavailable" RSC state was observed twice when the backend briefly stopped responding. The app degraded gracefully; the harness now retries such navigations rather than reporting a false failure.
+Verified directly against PostgreSQL (read-only queries) for: user creation, target band, profile updates, vocabulary rows and deletion, study-plan persistence, attempt drafts/autosave/timer, auto-graded scores, AI criterion scores, agent runs, review items and certificate rows. No orphaned or inconsistent records were found.
 
-### Backend / API issues
-- **Fixed:** rate-limit responses exposed the raw NestJS class name `ThrottlerException: Too Many Requests`. Added `ThrottlerFilter` so 429 responses return a stable, friendly message. Regression test added and passing.
-- External AI provider returned 503 once during repeated runs. The application's designed fallback (local study-plan template + persisted plan + visible notice) was verified — not an application defect.
-- All status codes verified in real flows: 200, 201, 400, 401, 403, 404, 409, 429, 503; no unexpected 500 from application code.
+## Security findings
 
-### Database consistency
-- Vocabulary CRUD: row created, read back, updated by refresh, deleted — verified directly in PostgreSQL.
-- Attempts: `IN_PROGRESS` → autosaved answers → `COMPLETED`/scored; scores row written with band, criteria, `scoredBy`, confidence.
-- Study-plan preferences and generated/fallback milestones persisted in `users.studyPlanJson`.
-- Role change and suspend/reactivate verified in `users` table with immediate session revocation.
-- IDOR attacker writes did not alter the owner's attempt; no duplicate/orphan records detected.
+No privilege-escalation or cross-user exposure. Verified: anonymous 401s, learner 403s on every admin endpoint, IDOR on read/edit/submit/rescore, forged JWT rejection, stored-XSS escaping, injection-shaped input safety, rate-limit message hygiene, and no secret leakage in error bodies.
 
-### Authentication & authorization
-- Valid/invalid/empty login, duplicate registration, validation errors, logout, refresh-token rotation, session persistence, deep-link redirect, password change + session revocation all pass.
-- USER is blocked from all 6 admin routes by server-side layout and from 7 admin/agent endpoints with 403.
-- JWT cookie forgery rejected (401 + redirect to login).
-- Suspended account rejected at API level; reactivation restores access.
+## Responsive UI
 
-### Security findings
-- No IDOR, no cross-user data access, no XSS execution (script payload stored literally and escaped by React), no SQL-injection-shaped search abuse, no secret/stack-trace leakage in error responses, no answer-key leakage to students.
-- Rate limiting confirmed on auth endpoints and now returns a sanitized message.
-- Secure cookie flags are environment-appropriate (httpOnly + sameSite=lax for local HTTP).
+No horizontal overflow and all key controls on screen at 1440×1000, 1366×768, 768×1024 and 390×844 for public pages, the student shell, the exam room and admin pages.
 
-### Responsive / UI
-- Zero horizontal overflow on all four viewports for public and authenticated pages.
-- Mobile sidebar off-canvas toggle, aria-expanded state, keyboard Escape dismissal of dialogs, and sidebar link navigation verified.
+## Fixes applied
 
----
+- `app/(admin)/users/page.tsx` — role-change race.
+- `lib/session.ts` — suspended-session redirect.
+- `app/(student)/dashboard/page.tsx` — shadcn/ui SaaS dashboard rebuild.
+- `components/ui/*` + app pages + exam components — zero-radius design-system alignment, clean bordered Button scale, exam unanswered warning and jump-to-first-unanswered.
+- `lib/api-client.ts` — justified lint suppression for the intentional hard reload.
+- Test suite: `05-admin` stabilized, `10-gaps`, `11-milestone`, `12-exam-responsive` added, `db-verify.cjs` extended.
 
-## 4. Evidence
+## Known gaps
 
-| Artifact | Location |
-|---|---|
-| Screenshots (37) | `tests/reports/screenshots/` |
-| Playwright traces (52) | `tests/reports/artifacts/**/trace.zip` |
-| Machine results | `tests/reports/results.json` |
-| HTML report | `tests/reports/html/index.html` |
-| Run logs (26) | `tests/reports/logs/qa-*.log` (live dev-server logs remain at the repo root) |
+1. Full certificate milestone (PDF download, public verify, holder revoke) is not yet proven end-to-end; the spec exists and can be re-run on a stable server.
+2. Real microphone recording and paid ASR cannot be exercised in this environment; the typed speaking path is verified.
+3. Access-token expiry (15 min) is not exercised in the browser (refresh logic is unit-covered).
+4. `subscriptionTier` exists in the schema but has no billing/entitlement logic (business-policy open item).
 
-No failure screenshots exist from the final run because there were no failures; earlier transient failures are preserved in `tests/reports/artifacts/**/test-failed-1.png` with their traces.
+## FINAL STATUS
 
----
+**PASS** for application behavior, security, UI and regression.
+**1 documented failure** (certificate milestone) caused by a dev-environment AI run interruption; the designed recovery path was verified.
 
-## 5. Fixes applied
-
-1. **`backend/src/common/throttler-filter.ts` (new)** — global filter converting `ThrottlerException` into `{ statusCode: 429, error, message, requestId }` with a user-facing message; registered in `backend/src/server.ts`. Backend typecheck clean.
-2. **Test harness hardening** — wait for RSC form hydration before editing; retry registration on backend's 60s throttle and transient network outages; `gotoApp()` retry wrapper for the app's graceful "Service unavailable" state; monitor classifies expected HTTP-error console noise and AI-provider 503 only after verifying the app's fallback; screenshot helper no longer disables animations.
-3. **Automation infrastructure** — `playwright.config.ts`, 10 spec files, reusable helpers (`auth`, `db`, `monitor`, `navigation`, `report`, `constants`, `db-verify.cjs`), and `npm run test:browser`.
-
-No production data was deleted or modified outside uniquely tagged `@speakio.test` fixtures.
-
----
-
-## 6. Blocked / not tested (honest scope)
-
-These are PRD items not implemented in this build or not safely testable locally — they are **not** counted as passed:
-
-- Google/Apple OAuth, email verification OTP/magic link (not implemented).
-- Real email delivery of reset links (no mail server; API validation + UI confirmation verified).
-- Onboarding wizard / diagnostic quiz, push notifications / in-app notification center, PWA/service worker, realtime WebSocket, Ops/Support agent chat, global settings and audit-log UI (not implemented).
-- Full four-skill mock test as a single back-to-back flow (not implemented).
-- Microphone-based speaking recording/upload pipeline (no mic device; typed-answer fallback fully verified).
-- Certificate PDF download: the only certificate in the database is REVOKED and belongs to another user; negative eligibility path verified, positive issue→download path blocked by missing fixture.
-- AI content generation from Question Bank and retry of a real failed agent run (would create real content/cost); only guard endpoints (404/403/400) were exercised.
-- External TTS audio playback itself; player controls and error UI were verified without triggering the third-party service.
-
----
-
-## 7. Regression results
-
-- After every fix, the affected test was rerun and then the full suite was rerun.
-- Final evidence run: **52 passed, 0 failed, 0 skipped** (`qa-run-evidence.log`, `tests/reports/results.json`).
-- Stability check: 9 repeated runs of the previously unstable AI/throttle/IDOR/writing flows — **9/9 passed**, including one genuine AI 503 handled by the application fallback.
-- Backend `npm run typecheck` passes after the filter change.
-
-## FINAL STATUS: **PASS**
-
-All implemented, locally reachable features were exercised through a real Chromium browser down to the database. No unresolved functional, security, or data-integrity defects were found in the tested scope.
+**Deployment:** Cloudflare Worker `speakio-web` deployed — https://speakio-web.speakio.workers.dev (version `f3b61c47`), verified live: `/` 200, `/login` 200, API proxy `/health` 200.
