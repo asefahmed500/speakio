@@ -87,7 +87,7 @@ export default function ResultsIndexPage() {
       <div className="relative w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-6">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-[#fafafa] px-3 py-1 text-xs font-mono uppercase tracking-widest text-black/60 mb-3">
+            <div className="inline-flex items-center gap-2 rounded-none border border-black/10 bg-[#fafafa] px-3 py-1 text-xs font-mono uppercase tracking-widest text-black/60 mb-3">
               Official IELTS Record Vault
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -99,14 +99,14 @@ export default function ResultsIndexPage() {
           </div>
           <Link
             href="/skills/listening"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-black px-4 py-2 text-xs font-semibold hover:bg-white/90 transition-all shrink-0 shadow-lg shadow-white/5"
+            className="inline-flex items-center justify-center gap-2 rounded-none border border-primary bg-primary text-primary-foreground px-4 py-2 text-xs font-semibold hover:bg-primary/90 transition-all shrink-0"
           >
             Take New Practice Test <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         {error && (
-          <div className="rounded-2xl border border-destructive/40 bg-destructive/10 p-6 text-center space-y-3 backdrop-blur-md">
+          <div className="rounded-none border border-destructive/40 bg-destructive/10 p-6 text-center space-y-3 backdrop-blur-md">
             <AlertCircle className="h-6 w-6 text-destructive mx-auto" aria-hidden />
             <p className="text-sm text-destructive">{error}</p>
             <Button variant="outline" size="sm" onClick={() => void fetchAttempts(true)}>
@@ -118,15 +118,15 @@ export default function ResultsIndexPage() {
         {loading && !attempts && (
           <div className="space-y-3" role="status" aria-live="polite">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="h-20 rounded-2xl bg-surface-subtle border border-border animate-pulse" aria-hidden />
+              <div key={i} className="h-20 rounded-none bg-surface-subtle border border-border animate-pulse" aria-hidden />
             ))}
             <span className="sr-only">Loading results…</span>
           </div>
         )}
 
         {!loading && attempts && attempts.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-border bg-surface-subtle p-12 text-center space-y-4 backdrop-blur-md">
-            <div className="h-12 w-12 rounded-full bg-surface-subtle border border-border flex items-center justify-center mx-auto text-muted-foreground">
+          <div className="rounded-none border border-dashed border-border bg-surface-subtle p-12 text-center space-y-4 backdrop-blur-md">
+            <div className="h-12 w-12 rounded-none bg-surface-subtle border border-border flex items-center justify-center mx-auto text-muted-foreground">
               <ArrowRight className="h-6 w-6" />
             </div>
             <h2 className="text-lg font-semibold text-foreground">No attempts recorded yet</h2>
@@ -135,7 +135,7 @@ export default function ResultsIndexPage() {
             </p>
             <Link
               href="/skills/listening"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:bg-white/15 transition-all"
+              className="inline-flex items-center gap-2 rounded-none border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:bg-white/15 transition-all"
             >
               Select Skill and Start Practice
             </Link>
@@ -149,14 +149,14 @@ export default function ResultsIndexPage() {
               return (
                 <div
                   key={a.id}
-                  className="rounded-2xl border border-border bg-surface-subtle hover:bg-white/[0.06] hover:border-border transition-all p-5 flex flex-wrap items-center justify-between gap-4 backdrop-blur-md group"
+                  className="rounded-none border border-border bg-surface-subtle hover:bg-white/[0.06] hover:border-border transition-all p-5 flex flex-wrap items-center justify-between gap-4 backdrop-blur-md group"
                 >
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span className="text-sm font-semibold text-foreground group-hover:text-foreground transition-colors truncate max-w-xs sm:max-w-md">
                         {a.testSet.title}
                       </span>
-                      <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider ${STATUS_TONE[a.status]}`}>
+                      <span className={`rounded-none border px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider ${STATUS_TONE[a.status]}`}>
                         {STATUS_LABEL[a.status]}
                       </span>
                     </div>
@@ -182,7 +182,7 @@ export default function ResultsIndexPage() {
                     )}
                     <Link
                       href={action.href}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-subtle hover:bg-white/15 px-3.5 py-2 text-xs font-semibold text-foreground transition-all shadow-sm"
+                      className="inline-flex items-center gap-1.5 rounded-none border border-border bg-surface-subtle hover:bg-white/15 px-3.5 py-2 text-xs font-semibold text-foreground transition-all shadow-sm"
                     >
                       {action.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                     </Link>

@@ -57,7 +57,11 @@ export async function getSessionUser(): Promise<SessionResult> {
       }
     }
 
-    if (res.status === 401) return { status: "unauthenticated" }
+    // 401 = invalid/expired token; 403 = the account is suspended or its role
+    // changed. Both mean this session can no longer be trusted, so send the
+    // user to sign-in (the login form explains a suspension) instead of
+    // pretending the backend is down.
+    if (res.status === 401 || res.status === 403) return { status: "unauthenticated" }
     if (!res.ok) return { status: "backend_unreachable" }
     const user = (await res.json()) as SessionUser
     return { status: "authenticated", user }

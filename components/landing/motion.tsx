@@ -163,7 +163,7 @@ export function MaskedImage({
 }) {
   return (
     <FadeUp y={24} duration={0.9}>
-      <div className={cn("overflow-hidden rounded-2xl", className)}>
+      <div className={cn("overflow-hidden rounded-none", className)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}

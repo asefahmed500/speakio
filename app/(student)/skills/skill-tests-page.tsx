@@ -159,10 +159,10 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
 
       <div className="w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
         {/* Skill Hero Card */}
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-2xl shadow-2xl space-y-6">
+        <div className="relative overflow-hidden rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-2xl shadow-2xl space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted text-foreground">
+              <div className="flex size-14 shrink-0 items-center justify-center rounded-none border border-border bg-muted text-foreground">
                 <Icon className="size-7" />
               </div>
               <div className="space-y-1">
@@ -182,13 +182,13 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
 
             {/* Quick KPI stats */}
             <div className="flex items-center gap-3">
-              <div className="rounded-2xl border border-border bg-surface-subtle p-4 text-center min-w-[100px]">
+              <div className="rounded-none border border-border bg-surface-subtle p-4 text-center min-w-[100px]">
                 <p className="text-[10px] font-mono uppercase text-muted-foreground">LATEST BAND</p>
                 <p className="text-2xl font-bold font-mono text-foreground mt-1 tabular-nums">
                   {loading ? "…" : summary?.latestBand != null ? summary.latestBand.toFixed(1) : "—"}
                 </p>
               </div>
-              <div className="rounded-2xl border border-border bg-surface-subtle p-4 text-center min-w-[100px]">
+              <div className="rounded-none border border-border bg-surface-subtle p-4 text-center min-w-[100px]">
                 <p className="text-[10px] font-mono uppercase text-muted-foreground">ATTEMPTS</p>
                 <p className="text-2xl font-bold font-mono text-foreground mt-1 tabular-nums">
                   {loading ? "…" : summary?.attemptsCount ?? 0}
@@ -211,7 +211,7 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
           </div>
 
           {config.note && (
-            <div className="rounded-xl border border-border bg-muted px-4 py-3 text-xs text-foreground flex items-center gap-2.5">
+            <div className="rounded-none border border-border bg-muted px-4 py-3 text-xs text-foreground flex items-center gap-2.5">
               <Sparkles className="size-4 shrink-0 text-muted-foreground" />
               <span>{config.note}</span>
             </div>
@@ -221,15 +221,15 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
         {/* Loading Skeleton */}
         {loading && (
           <div className="space-y-4" role="status" aria-live="polite">
-            <div className="h-28 rounded-2xl border border-border bg-surface-subtle animate-pulse" />
-            <div className="h-28 rounded-2xl border border-border bg-surface-subtle animate-pulse" />
+            <div className="h-28 rounded-none border border-border bg-surface-subtle animate-pulse" />
+            <div className="h-28 rounded-none border border-border bg-surface-subtle animate-pulse" />
             <span className="sr-only">Loading practice tests…</span>
           </div>
         )}
 
         {/* Error State */}
         {!loading && error && (
-          <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-6 text-center space-y-4">
+          <div className="rounded-none border border-red-500/20 bg-red-500/10 p-6 text-center space-y-4">
             <AlertCircle className="size-8 text-red-700 mx-auto" aria-hidden />
             <p className="text-sm text-red-700">{error}</p>
             <Button
@@ -245,7 +245,7 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
 
         {/* Empty State */}
         {!loading && !error && tests && tests.length === 0 && (
-          <div className="rounded-3xl border border-border bg-surface-subtle p-8 text-center space-y-3">
+          <div className="rounded-none border border-border bg-surface-subtle p-8 text-center space-y-3">
             <ShieldCheck className="size-8 text-muted-foreground mx-auto" />
             <h2 className="text-base font-semibold text-foreground">No Practice Sets Available</h2>
             <p className="text-xs text-muted-foreground">
@@ -269,7 +269,7 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
               {tests.map((test) => (
                 <div
                   key={test.id}
-                  className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 backdrop-blur-xl transition-all hover:border-primary/40 hover:bg-surface-subtle hover:shadow-lg hover:shadow-cyan-500/5"
+                  className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-hidden rounded-none border border-border bg-card p-5 backdrop-blur-xl transition-all hover:border-primary/40 hover:bg-surface-subtle hover:shadow-lg hover:shadow-cyan-500/5"
                 >
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex items-center gap-2">
@@ -293,7 +293,7 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
 
                   <Link
                     href={`/test/${test.id}/take`}
-                    className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-medium text-black hover:bg-neutral-200 shadow-md transition-all active:scale-95 self-start sm:self-auto"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 rounded-none bg-white px-5 py-2.5 text-xs font-medium text-black hover:bg-neutral-200 shadow-md transition-all active:scale-95 self-start sm:self-auto"
                   >
                     <span>{config.cta}</span>
                     <ArrowRight className="size-3.5" />
@@ -306,7 +306,7 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
 
         {/* Recent Attempts History */}
         {!loading && summary && summary.attempts.length > 0 && (
-          <div className="rounded-3xl border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
+          <div className="rounded-none border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-foreground">Recent {config.title} History</h2>
@@ -320,7 +320,7 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
                 <Link
                   key={attempt.id}
                   href={`/results/${attempt.id}`}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-subtle p-4 transition-all hover:border-white/25 hover:bg-surface-subtle"
+                  className="flex items-center justify-between gap-3 rounded-none border border-border bg-surface-subtle p-4 transition-all hover:border-white/25 hover:bg-surface-subtle"
                 >
                   <div className="min-w-0 space-y-0.5">
                     <p className="text-sm font-medium text-foreground truncate">{attempt.title}</p>
@@ -336,7 +336,7 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-sm font-semibold text-foreground tabular-nums">
+                    <span className="rounded-none border border-border bg-card px-2.5 py-1 font-mono text-sm font-semibold text-foreground tabular-nums">
                       {attempt.bandScore != null ? `Band ${attempt.bandScore.toFixed(1)}` : "In Evaluation"}
                     </span>
                     <ChevronRight className="size-4 text-muted-foreground" />

@@ -195,7 +195,7 @@ export function ConfirmationModal({
         )}
 
         {error && (
-          <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+          <p role="alert" className="mb-4 rounded-none border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
             {error}
           </p>
         )}

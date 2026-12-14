@@ -88,7 +88,7 @@ export function Testimonials() {
           <StaggerItem>
             <ButtonLink
               href="/register"
-              className="mt-6 h-12 cursor-pointer self-start rounded-2xl bg-black px-6 text-sm font-medium text-white hover:bg-neutral-800"
+              className="mt-6 h-12 cursor-pointer self-start rounded-none bg-black px-6 text-sm font-medium text-white hover:bg-neutral-800"
             >
               Create your account
               <ArrowRight className="ml-1 size-4" aria-hidden />
@@ -96,10 +96,10 @@ export function Testimonials() {
           </StaggerItem>
 
           <StaggerItem className="mt-10 lg:mt-auto lg:pt-12">
-            <div className="h-[280px] overflow-hidden rounded-2xl sm:h-[351px]">
+            <div className="h-[280px] overflow-hidden rounded-none sm:h-[351px]">
               <VoicePortrait />
             </div>
-            <div className="mt-4 rounded-2xl bg-[#F1F0EF] px-6 py-7 text-center">
+            <div className="mt-4 rounded-none bg-[#F1F0EF] px-6 py-7 text-center">
               <p className="font-display text-sm font-bold tracking-[0.3em] text-neutral-900">
                 SPEAKIO
               </p>

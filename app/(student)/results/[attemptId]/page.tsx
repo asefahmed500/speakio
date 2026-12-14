@@ -180,7 +180,7 @@ export default function ResultPage() {
           </p>
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-neutral-200"
+            className="inline-flex items-center justify-center rounded-none bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-neutral-200"
           >
             Return to Dashboard
           </Link>
@@ -196,7 +196,7 @@ export default function ResultPage() {
           <AlertCircle className="size-10 text-red-700 mx-auto" aria-hidden />
           <h1 className="text-xl font-semibold text-foreground">Something Went Wrong</h1>
           <p className="text-sm text-red-700">{error ?? "An unexpected error occurred."}</p>
-          <Button onClick={retryFetch} className="rounded-xl bg-white text-black hover:bg-neutral-200">
+          <Button onClick={retryFetch} className="rounded-none bg-white text-black hover:bg-neutral-200">
             Retry Connection
           </Button>
         </div>
@@ -245,7 +245,7 @@ export default function ResultPage() {
 
         {/* Evaluation In-Flight States */}
         {result.status === "SCORING" && (
-          <div className="rounded-3xl border border-primary/30 bg-muted p-6 backdrop-blur-xl flex items-start gap-4">
+          <div className="rounded-none border border-primary/30 bg-muted p-6 backdrop-blur-xl flex items-start gap-4">
             <Loader2 className="size-6 animate-spin text-muted-foreground shrink-0 mt-0.5" />
             <div className="space-y-1">
               <h2 className="text-base font-semibold text-foreground">AI Examiner Evaluation in Progress</h2>
@@ -258,7 +258,7 @@ export default function ResultPage() {
         )}
 
         {result.status === "NEEDS_REVIEW" && (
-          <div className="rounded-3xl border border-amber-500/30 bg-amber-500/10 p-6 backdrop-blur-xl flex items-start gap-4">
+          <div className="rounded-none border border-amber-500/30 bg-amber-500/10 p-6 backdrop-blur-xl flex items-start gap-4">
             <Clock className="size-6 text-amber-700 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <h2 className="text-base font-semibold text-foreground">Senior Re-evaluation in Progress</h2>
@@ -271,7 +271,7 @@ export default function ResultPage() {
         )}
 
         {result.status === "SUBMITTED" && (
-          <div className="rounded-3xl border border-amber-500/30 bg-amber-500/10 p-6 backdrop-blur-xl space-y-4">
+          <div className="rounded-none border border-amber-500/30 bg-amber-500/10 p-6 backdrop-blur-xl space-y-4">
             <div className="flex items-start gap-3.5">
               <Clock className="size-6 text-amber-700 shrink-0 mt-0.5" />
               <div className="space-y-1">
@@ -283,7 +283,7 @@ export default function ResultPage() {
             </div>
 
             {rescoreError && (
-              <p className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-700">
+              <p className="rounded-none border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-700">
                 {rescoreError}
               </p>
             )}
@@ -296,7 +296,7 @@ export default function ResultPage() {
             <Button
               onClick={() => void rescore()}
               disabled={rescoring}
-              className="rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-medium cursor-pointer"
+              className="rounded-none bg-white text-black hover:bg-neutral-200 text-xs font-medium cursor-pointer"
             >
               {rescoring ? (
                 <>
@@ -316,7 +316,7 @@ export default function ResultPage() {
         {result.status === "COMPLETED" && score && (
           <div className="space-y-6">
             {/* TRF Official Hero Card */}
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-2xl shadow-2xl space-y-6">
+            <div className="relative overflow-hidden rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-2xl shadow-2xl space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-border">
                 <div className="space-y-2">
                   <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-subtle px-3 py-1 text-[11px] font-mono tracking-widest text-muted-foreground uppercase">
@@ -386,7 +386,7 @@ export default function ResultPage() {
             {/* Criteria Breakdown Grid */}
             {/* Writing Criteria */}
             {isWriting && score.taskAchievement != null && (
-              <div className="rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-6">
+              <div className="rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-6">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
                     <h2 className="text-base font-semibold text-foreground">Official IELTS Assessment Criteria</h2>
@@ -404,7 +404,7 @@ export default function ResultPage() {
                   ].map((c) => (
                     <div
                       key={c.key}
-                      className="rounded-2xl border border-border bg-surface-subtle p-5 space-y-3"
+                      className="rounded-none border border-border bg-surface-subtle p-5 space-y-3"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-medium text-muted-foreground">{c.label}</span>
@@ -433,7 +433,7 @@ export default function ResultPage() {
 
             {/* Speaking Criteria */}
             {isSpeaking && score.fluencyCoherence != null && (
-              <div className="rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-6">
+              <div className="rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-6">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
                     <h2 className="text-base font-semibold text-foreground">Speaking Assessment Criteria</h2>
@@ -451,7 +451,7 @@ export default function ResultPage() {
                   ].map((c) => (
                     <div
                       key={c.label}
-                      className="rounded-2xl border border-border bg-surface-subtle p-5 space-y-3"
+                      className="rounded-none border border-border bg-surface-subtle p-5 space-y-3"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-medium text-muted-foreground">{c.label}</span>
@@ -478,7 +478,7 @@ export default function ResultPage() {
 
             {/* Detailed Examiner Commentary */}
             {score.feedbackSummary && (
-              <div className="rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-3">
+              <div className="rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-3">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground">
                   <Bot className="size-4" />
                   <span>AI Senior Examiner Commentary</span>
@@ -491,7 +491,7 @@ export default function ResultPage() {
 
             {/* Sentence-by-sentence upgrades (Inline Corrections) */}
             {isWriting && inlineCorrections.length > 0 && (
-              <div className="rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-4">
+              <div className="rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-4">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
                     <h2 className="text-base font-semibold text-foreground">Detailed Grammar & Lexical Upgrades</h2>
@@ -504,14 +504,14 @@ export default function ResultPage() {
                   {inlineCorrections.map((c, i) => (
                     <div
                       key={i}
-                      className="rounded-2xl border border-border bg-surface-subtle p-4 space-y-2"
+                      className="rounded-none border border-border bg-surface-subtle p-4 space-y-2"
                     >
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-red-600 line-through">
+                        <span className="rounded-none border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-red-600 line-through">
                           {c.originalText}
                         </span>
                         <span className="text-muted-foreground">→</span>
-                        <span className="rounded-md border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-emerald-700 font-medium">
+                        <span className="rounded-none border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-emerald-700 font-medium">
                           {c.correctedText}
                         </span>
                       </div>
@@ -524,7 +524,7 @@ export default function ResultPage() {
 
             {/* Auto-graded Question Breakdown (Listening / Reading) */}
             {autoDetail?.perQuestion && autoDetail.perQuestion.length > 0 && (
-              <div className="rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-4">
+              <div className="rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-4">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
                     <h2 className="text-base font-semibold text-foreground">Item-by-Item Review</h2>
@@ -541,7 +541,7 @@ export default function ResultPage() {
                     return (
                       <div
                         key={q.questionId}
-                        className={`rounded-2xl border p-4 space-y-2 ${
+                        className={`rounded-none border p-4 space-y-2 ${
                           q.correct
                             ? "border-emerald-500/20 bg-emerald-500/5"
                             : "border-rose-500/20 bg-rose-500/5"
@@ -582,7 +582,7 @@ export default function ResultPage() {
 
             {/* Candidate Submission / ASR Transcript */}
             {result.answerText && (
-              <details className="rounded-3xl border border-border bg-surface-subtle p-6 backdrop-blur-xl">
+              <details className="rounded-none border border-border bg-surface-subtle p-6 backdrop-blur-xl">
                 <summary className="text-sm font-semibold text-muted-foreground cursor-pointer flex items-center gap-2">
                   <FileText className="size-4 text-muted-foreground" />
                   <span>View Original Submission / Transcript</span>
@@ -591,12 +591,12 @@ export default function ResultPage() {
                   {isSpeaking && writingFeedback?.transcript ? (
                     <div className="space-y-2">
                       <p className="text-xs font-mono text-muted-foreground">GLM-ASR RECOGNIZED TRANSCRIPT:</p>
-                      <p className="text-xs leading-relaxed text-muted-foreground whitespace-pre-line bg-muted p-4 rounded-xl border border-border">
+                      <p className="text-xs leading-relaxed text-muted-foreground whitespace-pre-line bg-muted p-4 rounded-none border border-border">
                         {writingFeedback.transcript}
                       </p>
                     </div>
                   ) : (
-                    <p className="text-xs leading-relaxed text-muted-foreground whitespace-pre-line bg-muted p-4 rounded-xl border border-border">
+                    <p className="text-xs leading-relaxed text-muted-foreground whitespace-pre-line bg-muted p-4 rounded-none border border-border">
                       {result.answerText.startsWith("data:") ? "Audio recording captured." : result.answerText}
                     </p>
                   )}

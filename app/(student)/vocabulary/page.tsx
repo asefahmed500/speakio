@@ -220,7 +220,7 @@ export default function VocabularyPage() {
         </div>
 
         {error && (
-          <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 text-destructive text-xs px-3 py-2.5 flex items-center justify-between gap-3">
+          <div role="alert" className="rounded-none border border-destructive/30 bg-destructive/10 text-destructive text-xs px-3 py-2.5 flex items-center justify-between gap-3">
             <span className="flex items-center gap-2">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden /> {error}
             </span>
@@ -265,14 +265,14 @@ export default function VocabularyPage() {
         {loading && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="status" aria-live="polite">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-36 rounded-xl bg-border/40 animate-pulse" aria-hidden />
+              <div key={i} className="h-36 rounded-none bg-border/40 animate-pulse" aria-hidden />
             ))}
             <span className="sr-only">Loading vocabulary…</span>
           </div>
         )}
 
         {!loading && items != null && filtered.length === 0 && (
-          <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center space-y-3">
+          <div className="rounded-none border border-dashed border-border bg-card p-8 text-center space-y-3">
             <div className="mx-auto w-12 h-12 rounded-none bg-primary/10 flex items-center justify-center">
               <BookMarked className="h-5 w-5 text-primary" aria-hidden />
             </div>
@@ -310,7 +310,7 @@ export default function VocabularyPage() {
         {!loading && filtered.length > 0 && (
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {filtered.map((item) => (
-              <li key={item.id} className="rounded-xl border border-border bg-card p-4 space-y-2.5">
+              <li key={item.id} className="rounded-none border border-border bg-card p-4 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-2">
@@ -362,7 +362,7 @@ export default function VocabularyPage() {
         )}
 
         {/* Academic rewriter */}
-        <section className="rounded-xl border border-border bg-card p-5 space-y-3">
+        <section className="rounded-none border border-border bg-card p-5 space-y-3">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-primary" aria-hidden />
             <h2 className="text-sm font-semibold">Academic rewriter</h2>
@@ -410,7 +410,7 @@ export default function VocabularyPage() {
               {rewrites.map((rewrite, idx) => (
                 <li
                   key={idx}
-                  className="group flex items-start justify-between gap-3 rounded-lg bg-surface-subtle border border-border px-3 py-2.5"
+                  className="group flex items-start justify-between gap-3 rounded-none bg-surface-subtle border border-border px-3 py-2.5"
                 >
                   <p className="text-xs leading-relaxed">{rewrite}</p>
                   <Button
@@ -447,7 +447,7 @@ export default function VocabularyPage() {
             className="absolute inset-0 bg-black/30"
             onClick={() => setAddOpen(false)}
           />
-          <div className="relative w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-4">
+          <div className="relative w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-none border border-border bg-card p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 id="add-word-title" className="text-base font-semibold">Add word</h2>
               <button
@@ -461,7 +461,7 @@ export default function VocabularyPage() {
             </div>
 
             {formError && (
-              <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 text-destructive text-xs px-3 py-2">
+              <p role="alert" className="rounded-none border border-destructive/30 bg-destructive/10 text-destructive text-xs px-3 py-2">
                 {formError}
               </p>
             )}
@@ -493,7 +493,7 @@ export default function VocabularyPage() {
                   id="vw-pos"
                   value={form.partOfSpeech}
                   onChange={(e) => setForm({ ...form, partOfSpeech: e.target.value })}
-                  className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="h-9 w-full rounded-none border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {["noun", "verb", "adjective", "adverb", "collocation", "idiom"].map((p) => (
                     <option key={p} value={p} className="bg-card text-foreground">{p}</option>
@@ -506,7 +506,7 @@ export default function VocabularyPage() {
                   id="vw-topic"
                   value={form.topic}
                   onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                  className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="h-9 w-full rounded-none border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {TOPICS.filter((t) => t !== "ALL").map((t) => (
                     <option key={t} value={t} className="bg-card text-foreground">{t}</option>
@@ -519,7 +519,7 @@ export default function VocabularyPage() {
                   id="vw-band"
                   value={form.bandTarget}
                   onChange={(e) => setForm({ ...form, bandTarget: e.target.value })}
-                  className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="h-9 w-full rounded-none border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {[6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0].map((b) => (
                     <option key={b} value={b} className="bg-card text-foreground">{b.toFixed(1)}</option>

@@ -59,13 +59,13 @@ export default function OverviewPage() {
         {loading && (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3" role="status" aria-live="polite">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="h-28 rounded-xl bg-border/40 animate-pulse" aria-hidden />
+              <div key={i} className="h-28 rounded-none bg-border/40 animate-pulse" aria-hidden />
             ))}
           </div>
         )}
 
         {error && (
-          <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
+          <div className="rounded-none border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
             <AlertCircle className="h-6 w-6 text-destructive mx-auto" aria-hidden />
             <p className="text-sm text-destructive">{error}</p>
             <Button variant="outline" size="sm" onClick={() => void fetchStats()}>
@@ -84,7 +84,7 @@ export default function OverviewPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+              <div className="rounded-none border border-border bg-card p-5 space-y-3">
                 <h2 className="text-sm font-semibold">Escalated reviews</h2>
                 <p className="text-3xl font-semibold tabular-nums">{stats.pendingReviews}</p>
                 <ButtonLink variant="outline" size="sm" className="cursor-pointer" href="/review-queue">
@@ -92,7 +92,7 @@ export default function OverviewPage() {
                 </ButtonLink>
               </div>
 
-              <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+              <div className="rounded-none border border-border bg-card p-5 space-y-3">
                 <h2 className="text-sm font-semibold">Agent runs</h2>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
                   <StatRow label="Done" value={runsByStatus("COMPLETED")} tone="text-success" />
@@ -127,7 +127,7 @@ function KpiCard({
   sub: string
 }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-4 flex flex-col gap-1">
+    <div className="rounded-none border border-border bg-card p-4 flex flex-col gap-1">
       <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
         {label}
       </span>
@@ -150,7 +150,7 @@ function QuickLink({ href, title }: { href: string; title: string }) {
   return (
     <Link
       href={href}
-      className="rounded-xl border border-border bg-card p-4 flex items-center justify-between hover:border-primary/40 transition-colors"
+      className="rounded-none border border-border bg-card p-4 flex items-center justify-between hover:border-primary/40 transition-colors"
     >
       <span className="text-sm font-medium">{title}</span>
       <ArrowRight className="h-4 w-4 text-muted-foreground" aria-hidden />

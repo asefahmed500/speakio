@@ -42,6 +42,9 @@ function redirectToLogin() {
   if (redirectingToLogin || typeof window === "undefined") return
   redirectingToLogin = true
   const next = encodeURIComponent(window.location.pathname + window.location.search)
+  // A hard navigation is deliberate here: the session is gone, so every piece
+  // of in-memory client state (stores, in-flight requests) must be discarded.
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   window.location.assign(`/login?next=${next}`)
 }
 

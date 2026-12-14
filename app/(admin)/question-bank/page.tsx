@@ -273,19 +273,19 @@ export default function QuestionBankPage() {
         </div>
 
         {notice && (
-          <div role="status" className="rounded-lg border border-success/30 bg-success/10 text-xs px-3 py-2.5 text-emerald-900">
+          <div role="status" className="rounded-none border border-success/30 bg-success/10 text-xs px-3 py-2.5 text-emerald-900">
             {notice}
           </div>
         )}
         {error && (
-          <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 text-destructive text-xs px-3 py-2.5 flex items-center gap-2">
+          <div role="alert" className="rounded-none border border-destructive/30 bg-destructive/10 text-destructive text-xs px-3 py-2.5 flex items-center gap-2">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
             {error}
           </div>
         )}
 
         {/* AI generation */}
-        <div className="rounded-xl border border-border bg-card p-5 space-y-4">
+        <div className="rounded-none border border-border bg-card p-5 space-y-4">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-primary" aria-hidden />
             <h2 className="text-sm font-semibold">Generate a new question set with AI</h2>
@@ -295,7 +295,7 @@ export default function QuestionBankPage() {
               aria-label="Skill"
               value={genSkill}
               onChange={(e) => setGenSkill(e.target.value as (typeof SKILLS)[number])}
-              className="h-10 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring"
+              className="h-10 rounded-none border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring"
             >
               {SKILLS.map((s) => (
                 <option key={s} value={s} className="bg-card text-foreground">{s}</option>
@@ -332,13 +332,13 @@ export default function QuestionBankPage() {
         {loading && !sets && (
           <div className="space-y-2" role="status" aria-live="polite">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-14 rounded-xl bg-border/40 animate-pulse" aria-hidden />
+              <div key={i} className="h-14 rounded-none bg-border/40 animate-pulse" aria-hidden />
             ))}
           </div>
         )}
 
         {!loading && sets && sets.length === 0 && (
-          <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
+          <div className="rounded-none border border-dashed border-border bg-card p-8 text-center">
             <h2 className="text-base font-semibold">No test sets yet</h2>
             <p className="text-sm text-muted-foreground mt-1">Generate your first AI set above.</p>
           </div>
@@ -347,7 +347,7 @@ export default function QuestionBankPage() {
         {sets && sets.length > 0 && (
           <div className="space-y-2">
             {sets.map((set) => (
-              <div key={set.id} className="rounded-xl border border-border bg-card overflow-hidden">
+              <div key={set.id} className="rounded-none border border-border bg-card overflow-hidden">
                 <div className="flex flex-wrap items-center justify-between gap-3 p-4">
                   <button
                     type="button"
@@ -409,12 +409,12 @@ export default function QuestionBankPage() {
                 {expandedId === set.id && (
                   <div className="border-t border-border bg-surface-subtle p-4 space-y-3">
                     {fullLoading && (
-                      <div className="h-20 rounded-lg bg-border/40 animate-pulse" aria-hidden />
+                      <div className="h-20 rounded-none bg-border/40 animate-pulse" aria-hidden />
                     )}
                     {fullSet && (
                       <>
                         {fullSet.questions.map((q) => (
-                          <div key={q.id} className="rounded-lg border border-border bg-card p-3.5 space-y-1.5">
+                          <div key={q.id} className="rounded-none border border-border bg-card p-3.5 space-y-1.5">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
                                 {q.questionType} · part {q.partNumber}
@@ -449,13 +449,13 @@ export default function QuestionBankPage() {
                         ))}
 
                         {showAddForm ? (
-                          <div className="rounded-lg border border-border bg-card p-4 space-y-3">
+                          <div className="rounded-none border border-border bg-card p-4 space-y-3">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                               <select
                                 aria-label="Question type"
                                 value={newType}
                                 onChange={(e) => setNewType(e.target.value as typeof newType)}
-                                className="h-10 rounded-lg border border-input bg-transparent px-2.5 text-sm"
+                                className="h-10 rounded-none border border-input bg-transparent px-2.5 text-sm"
                               >
                                 <option value="MCQ" className="bg-card text-foreground">MCQ</option>
                                 <option value="COMPLETION" className="bg-card text-foreground">Completion</option>

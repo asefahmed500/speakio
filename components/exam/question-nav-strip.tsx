@@ -35,7 +35,7 @@ export function QuestionNavStrip({
             type="button"
             disabled={currentIndex === 0}
             onClick={() => onSelectIndex(Math.max(0, currentIndex - 1))}
-            className="inline-flex size-8 items-center justify-center rounded-[var(--radius-lg)] border border-black/10 bg-[#fafafa] text-black/55 hover:bg-[#f4f4f4] hover:text-black disabled:opacity-30 cursor-pointer"
+            className="inline-flex size-8 items-center justify-center rounded-none border border-black/10 bg-[#fafafa] text-black/55 hover:bg-[#f4f4f4] hover:text-black disabled:opacity-30 cursor-pointer"
             aria-label="Previous question"
           >
             <ChevronLeft className="size-4" />
@@ -45,7 +45,7 @@ export function QuestionNavStrip({
             type="button"
             disabled={currentIndex >= totalQuestions - 1}
             onClick={() => onSelectIndex(Math.min(totalQuestions - 1, currentIndex + 1))}
-            className="inline-flex size-8 items-center justify-center rounded-[var(--radius-lg)] border border-black/10 bg-[#fafafa] text-black/55 hover:bg-[#f4f4f4] hover:text-black disabled:opacity-30 cursor-pointer"
+            className="inline-flex size-8 items-center justify-center rounded-none border border-black/10 bg-[#fafafa] text-black/55 hover:bg-[#f4f4f4] hover:text-black disabled:opacity-30 cursor-pointer"
             aria-label="Next question"
           >
             <ChevronRight className="size-4" />
@@ -55,7 +55,7 @@ export function QuestionNavStrip({
             <button
               type="button"
               onClick={() => onToggleFlag(currentId)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-none border px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
                 isCurrentFlagged
                   ? "border-black bg-black text-white"
                   : "border-black/10 bg-[#fafafa] text-black/45 hover:text-black"
@@ -85,7 +85,7 @@ export function QuestionNavStrip({
                 key={qId}
                 type="button"
                 onClick={() => onSelectIndex(idx)}
-                className={`relative flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-mono transition-all cursor-pointer ${stateClass}`}
+                className={`relative flex size-7 shrink-0 items-center justify-center rounded-none border text-xs font-mono transition-all cursor-pointer ${stateClass}`}
                 title={`Question ${idx + 1}${hasAnswer ? " (Answered)" : " (Unanswered)"}${isFlagged ? " [Flagged]" : ""}`}
               >
                 {idx + 1}

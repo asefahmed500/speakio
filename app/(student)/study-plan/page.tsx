@@ -249,7 +249,7 @@ export default function StudyPlanPage() {
 
       <div className="w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
         {/* Header Hero Banner */}
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-2xl shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="relative overflow-hidden rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-2xl shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-subtle px-3 py-1 text-[11px] font-mono tracking-widest text-muted-foreground uppercase">
               <Sparkles className="size-3.5 text-muted-foreground" />
@@ -267,7 +267,7 @@ export default function StudyPlanPage() {
             <Button
               onClick={() => void handleGenerate()}
               disabled={generating || saving}
-              className="cursor-pointer rounded-xl bg-white px-5 py-2.5 text-xs font-medium text-black hover:bg-neutral-200 transition-all shadow-md shrink-0"
+              className="cursor-pointer rounded-none bg-white px-5 py-2.5 text-xs font-medium text-black hover:bg-neutral-200 transition-all shadow-md shrink-0"
             >
               {generating ? (
                 <>
@@ -284,21 +284,21 @@ export default function StudyPlanPage() {
         </div>
 
         {planError && (
-          <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-700 flex items-start gap-2.5">
+          <div className="rounded-none border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-700 flex items-start gap-2.5">
             <AlertCircle className="size-4 shrink-0 mt-0.5 text-amber-700" />
             <span>{planError}</span>
           </div>
         )}
 
         {saveError && (
-          <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-700 flex items-start gap-2.5">
+          <div className="rounded-none border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-700 flex items-start gap-2.5">
             <AlertCircle className="size-4 shrink-0 mt-0.5 text-red-700" />
             <span>{saveError}</span>
           </div>
         )}
 
         {/* Preferences Form */}
-        <div className="rounded-3xl border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-5">
+        <div className="rounded-none border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-5">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <h2 className="text-sm font-semibold text-foreground">Candidate Plan Parameters</h2>
             <span className="text-xs font-mono text-muted-foreground">CUSTOM SCHEDULE</span>
@@ -315,7 +315,7 @@ export default function StudyPlanPage() {
                 value={examDate}
                 min={new Date().toISOString().slice(0, 10)}
                 onChange={(e) => setExamDate(e.target.value)}
-                className="h-10 rounded-xl border-border bg-surface-subtle text-xs text-foreground"
+                className="h-10 rounded-none border-border bg-surface-subtle text-xs text-foreground"
               />
               {daysToExam != null && daysToExam >= 0 && (
                 <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-mono">
@@ -336,7 +336,7 @@ export default function StudyPlanPage() {
                 max={600}
                 value={dailyMinutes}
                 onChange={(e) => setDailyMinutes(e.target.value)}
-                className="h-10 rounded-xl border-border bg-surface-subtle text-xs text-foreground"
+                className="h-10 rounded-none border-border bg-surface-subtle text-xs text-foreground"
               />
             </div>
 
@@ -348,7 +348,7 @@ export default function StudyPlanPage() {
                 id="sp-weakest"
                 value={weakestSkill}
                 onChange={(e) => setWeakestSkill(e.target.value)}
-                className="h-10 w-full rounded-xl border border-border bg-surface-subtle px-3 text-xs text-foreground outline-none focus:border-primary"
+                className="h-10 w-full rounded-none border border-border bg-surface-subtle px-3 text-xs text-foreground outline-none focus:border-primary"
               >
                 <option value="LISTENING" className="bg-card text-foreground">Listening</option>
                 <option value="READING" className="bg-card text-foreground">Reading</option>
@@ -363,7 +363,7 @@ export default function StudyPlanPage() {
               size="sm"
               onClick={() => void handleSavePreferences()}
               disabled={saving}
-              className="cursor-pointer rounded-xl bg-white px-4 py-2 text-xs font-medium text-black hover:bg-neutral-200"
+              className="cursor-pointer rounded-none bg-white px-4 py-2 text-xs font-medium text-black hover:bg-neutral-200"
             >
               {saving && <Loader2 className="mr-1.5 size-3 animate-spin" />}
               Save Parameters
@@ -378,7 +378,7 @@ export default function StudyPlanPage() {
 
         {/* Plan Milestones Progress */}
         {plan.length > 0 && (
-          <div className="rounded-3xl border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
+          <div className="rounded-none border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-foreground">Milestone Completion</h2>
@@ -402,7 +402,7 @@ export default function StudyPlanPage() {
                 return (
                   <div
                     key={milestone.id}
-                    className={`rounded-2xl border p-4 sm:p-5 flex items-start gap-4 transition-all ${
+                    className={`rounded-none border p-4 sm:p-5 flex items-start gap-4 transition-all ${
                       milestone.isCompleted
                         ? "border-border bg-emerald-500/5 text-muted-foreground"
                         : "border-border bg-surface-subtle hover:bg-surface-subtle"
@@ -445,7 +445,7 @@ export default function StudyPlanPage() {
 
         {/* Empty State */}
         {plan.length === 0 && (
-          <div className="rounded-3xl border border-border bg-surface-subtle p-10 text-center space-y-4 backdrop-blur-xl">
+          <div className="rounded-none border border-border bg-surface-subtle p-10 text-center space-y-4 backdrop-blur-xl">
             <Target className="size-10 text-muted-foreground mx-auto" />
             <div className="space-y-1">
               <h2 className="text-lg font-semibold text-foreground">No Active Plan Configured</h2>
@@ -455,7 +455,7 @@ export default function StudyPlanPage() {
             </div>
             <Button
               onClick={() => void handleGenerate()}
-              className="rounded-xl bg-white px-5 py-2.5 text-xs font-medium text-black hover:bg-neutral-200"
+              className="rounded-none bg-white px-5 py-2.5 text-xs font-medium text-black hover:bg-neutral-200"
             >
               Generate AI Plan
             </Button>

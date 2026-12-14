@@ -18,7 +18,7 @@ export default function Error({
 
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-surface-subtle p-6">
-      <div className="surface-card w-full max-w-md rounded-2xl p-8 text-center space-y-4">
+      <div className="surface-card w-full max-w-md rounded-none p-8 text-center space-y-4">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-none bg-destructive/10">
           <AlertCircle className="h-6 w-6 text-destructive" aria-hidden />
         </div>
@@ -35,7 +35,7 @@ export default function Error({
           </Button>
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
+            className="inline-flex items-center justify-center rounded-none border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
           >
             Back to dashboard
           </Link>

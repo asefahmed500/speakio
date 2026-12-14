@@ -101,7 +101,7 @@ export function ListeningAudioPlayer({
   }
 
   return (
-    <div className="rounded-[var(--radius-lg)] border border-black/10 bg-white p-4 sm:p-5 space-y-3">
+    <div className="rounded-none border border-black/10 bg-white p-4 sm:p-5 space-y-3">
       {audioUrl && (
         <audio
           ref={audioRef}
@@ -114,7 +114,7 @@ export function ListeningAudioPlayer({
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-[var(--radius-lg)] border border-black/10 bg-[#fafafa] text-black">
+          <div className="flex size-10 items-center justify-center rounded-none border border-black/10 bg-[#fafafa] text-black">
             <Headphones className="size-5" />
           </div>
           <div>
@@ -137,7 +137,7 @@ export function ListeningAudioPlayer({
             size="sm"
             onClick={() => void handleTogglePlay()}
             disabled={isBuffering}
-            className="cursor-pointer rounded-[var(--radius-lg)] px-4 text-xs"
+            className="cursor-pointer rounded-none px-4 text-xs"
           >
             {isBuffering ? (
               <>

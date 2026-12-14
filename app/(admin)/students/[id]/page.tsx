@@ -85,8 +85,8 @@ export default function StudentDetailPage({ params }: { params: Promise<{ id: st
     return (
       <div className="flex-1 bg-surface-subtle">
         <div className="w-full mx-auto px-4 sm:px-6 py-8 space-y-3" role="status" aria-live="polite">
-          <div className="h-24 rounded-xl bg-border/40 animate-pulse" aria-hidden />
-          <div className="h-48 rounded-xl bg-border/40 animate-pulse" aria-hidden />
+          <div className="h-24 rounded-none bg-border/40 animate-pulse" aria-hidden />
+          <div className="h-48 rounded-none bg-border/40 animate-pulse" aria-hidden />
           <span className="sr-only">Loading student…</span>
         </div>
       </div>
@@ -100,7 +100,7 @@ export default function StudentDetailPage({ params }: { params: Promise<{ id: st
           <ButtonLink variant="outline" size="sm" href="/students" className="cursor-pointer">
             <ArrowLeft className="mr-2 h-3.5 w-3.5" aria-hidden /> All students
           </ButtonLink>
-          <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
+          <div className="rounded-none border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
             <AlertCircle className="h-6 w-6 text-destructive mx-auto" aria-hidden />
             <p className="text-sm text-destructive">{error ?? "Student not found"}</p>
             {studentId && (
@@ -122,7 +122,7 @@ export default function StudentDetailPage({ params }: { params: Promise<{ id: st
         </ButtonLink>
 
         {/* Profile header */}
-        <div className="rounded-xl border border-border bg-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-none border border-border bg-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <h1 className="text-lg font-semibold tracking-tight">{student.name}</h1>
@@ -159,7 +159,7 @@ export default function StudentDetailPage({ params }: { params: Promise<{ id: st
             const target = student.targetBand
             const meets = band != null && target != null && band >= target
             return (
-              <div key={skill} className="rounded-xl border border-border bg-card p-4 space-y-1">
+              <div key={skill} className="rounded-none border border-border bg-card p-4 space-y-1">
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{skill}</p>
                 <p className={`text-xl font-semibold tabular-nums ${band != null ? (meets ? "text-success" : "text-foreground") : "text-muted-foreground"}`}>
                   {band != null ? band.toFixed(1) : "—"}
@@ -175,7 +175,7 @@ export default function StudentDetailPage({ params }: { params: Promise<{ id: st
         </div>
 
         {/* Attempt history */}
-        <div className="rounded-xl border border-border bg-card overflow-hidden">
+        <div className="rounded-none border border-border bg-card overflow-hidden">
           <div className="px-5 py-3.5 border-b border-border">
             <h2 className="text-sm font-semibold">Attempt history</h2>
           </div>
@@ -230,7 +230,7 @@ export default function StudentDetailPage({ params }: { params: Promise<{ id: st
 
 function MiniStat({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
-    <div className="rounded-lg border border-border bg-surface-subtle px-3 py-2">
+    <div className="rounded-none border border-border bg-surface-subtle px-3 py-2">
       <p className="text-[9px] uppercase tracking-wider text-muted-foreground">{label}</p>
       <p className={`text-base font-semibold tabular-nums ${highlight ? "text-primary" : ""}`}>{value}</p>
     </div>

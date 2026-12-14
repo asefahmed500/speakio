@@ -147,7 +147,7 @@ export default function ProfilePage() {
           </p>
         </div>
 
-        <section className="rounded-3xl border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
+        <section className="rounded-none border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
           <div className="flex items-center gap-2 border-b border-border pb-3">
             <UserCog className="size-4 text-muted-foreground" />
             <h2 className="text-sm font-semibold text-foreground">Candidate Details</h2>
@@ -162,7 +162,7 @@ export default function ProfilePage() {
                 <Input
                   id="pr-name"
                   {...profile.register("name")}
-                  className="h-10 rounded-xl border-border bg-surface-subtle text-xs text-foreground"
+                  className="h-10 rounded-none border-border bg-surface-subtle text-xs text-foreground"
                 />
                 {profile.formState.errors.name && (
                   <p role="alert" className="text-[11px] text-red-600">
@@ -177,7 +177,7 @@ export default function ProfilePage() {
                 <select
                   id="pr-band"
                   {...profile.register("targetBand", { valueAsNumber: true })}
-                  className="h-10 w-full rounded-xl border border-border bg-surface-subtle px-3 text-xs text-foreground outline-none focus:border-primary"
+                  className="h-10 w-full rounded-none border border-border bg-surface-subtle px-3 text-xs text-foreground outline-none focus:border-primary"
                 >
                   {BANDS.map((b) => (
                     <option key={b} value={b} className="bg-card text-foreground">
@@ -204,7 +204,7 @@ export default function ProfilePage() {
                 type="submit"
                 size="sm"
                 disabled={profileSaving}
-                className="cursor-pointer rounded-xl bg-white px-4 py-2 text-xs font-medium text-black hover:bg-neutral-200"
+                className="cursor-pointer rounded-none bg-white px-4 py-2 text-xs font-medium text-black hover:bg-neutral-200"
               >
                 {profileSaving && <Loader2 className="mr-1.5 size-3 animate-spin" />}
                 Save Profile
@@ -218,7 +218,7 @@ export default function ProfilePage() {
           </form>
         </section>
 
-        <section className="rounded-3xl border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
+        <section className="rounded-none border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
           <div className="flex items-center gap-2 border-b border-border pb-3">
             <KeyRound className="size-4 text-muted-foreground" />
             <h2 className="text-sm font-semibold text-foreground">Security &amp; Password</h2>
@@ -238,7 +238,7 @@ export default function ProfilePage() {
                 type="password"
                 autoComplete="current-password"
                 {...password.register("currentPassword")}
-                className="h-10 rounded-xl border-border bg-surface-subtle text-xs text-foreground"
+                className="h-10 rounded-none border-border bg-surface-subtle text-xs text-foreground"
               />
               {password.formState.errors.currentPassword && (
                 <p role="alert" className="text-[11px] text-red-600">
@@ -256,7 +256,7 @@ export default function ProfilePage() {
                   type="password"
                   autoComplete="new-password"
                   {...password.register("newPassword")}
-                  className="h-10 rounded-xl border-border bg-surface-subtle text-xs text-foreground"
+                  className="h-10 rounded-none border-border bg-surface-subtle text-xs text-foreground"
                 />
                 {password.formState.errors.newPassword && (
                   <p role="alert" className="text-[11px] text-red-600">
@@ -273,7 +273,7 @@ export default function ProfilePage() {
                   type="password"
                   autoComplete="new-password"
                   {...password.register("confirmPassword")}
-                  className="h-10 rounded-xl border-border bg-surface-subtle text-xs text-foreground"
+                  className="h-10 rounded-none border-border bg-surface-subtle text-xs text-foreground"
                 />
                 {password.formState.errors.confirmPassword && (
                   <p role="alert" className="text-[11px] text-red-600">
@@ -294,7 +294,7 @@ export default function ProfilePage() {
                 type="submit"
                 size="sm"
                 disabled={passwordSaving}
-                className="cursor-pointer rounded-xl bg-white px-4 py-2 text-xs font-medium text-black hover:bg-neutral-200 disabled:opacity-40"
+                className="cursor-pointer rounded-none bg-white px-4 py-2 text-xs font-medium text-black hover:bg-neutral-200 disabled:opacity-40"
               >
                 {passwordSaving && <Loader2 className="mr-1.5 size-3 animate-spin" />}
                 Update Password

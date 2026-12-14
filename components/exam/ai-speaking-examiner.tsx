@@ -240,10 +240,10 @@ export function AiSpeakingExaminer({
   return (
     <div className="space-y-6">
       {/* AI Senior Examiner Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white p-6 sm:p-8  ">
+      <div className="relative overflow-hidden rounded-none border border-black/10 bg-white p-6 sm:p-8  ">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-black/10">
           <div className="flex items-center gap-3.5">
-            <div className="relative flex size-12 items-center justify-center rounded-2xl border border-cyan-400/40 bg-cyan-950/40 text-black/60">
+            <div className="relative flex size-12 items-center justify-center rounded-none border border-cyan-400/40 bg-cyan-950/40 text-black/60">
               <Bot className="size-6" />
               {examinerSpeaking && (
                 <span className="absolute -bottom-1 -right-1 size-3.5 rounded-full border-2 border-white bg-emerald-400 animate-pulse" />
@@ -252,7 +252,7 @@ export function AiSpeakingExaminer({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-semibold text-black">Dr. Arthur Pendelton</h3>
-                <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 text-[10px] font-mono text-black/60">
+                <span className="rounded-none border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 text-[10px] font-mono text-black/60">
                   IELTS EXAMINER
                 </span>
               </div>
@@ -301,7 +301,7 @@ export function AiSpeakingExaminer({
             </div>
           )}
 
-          <div className="rounded-2xl border border-black/10 bg-[#fafafa] p-5">
+          <div className="rounded-none border border-black/10 bg-[#fafafa] p-5">
             <p className="text-base sm:text-lg font-normal leading-relaxed text-black">
               &ldquo;{currentQuestion?.prompt}&rdquo;
             </p>
@@ -310,7 +310,7 @@ export function AiSpeakingExaminer({
 
         {/* Part 2 Cue Card Prep Section */}
         {isCueCard && (
-          <div className="rounded-2xl border border-black/10 bg-[#fafafa] p-4 sm:p-5 space-y-3">
+          <div className="rounded-none border border-black/10 bg-[#fafafa] p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-mono text-black/70">
                 <Clock className="size-4" />
@@ -348,7 +348,7 @@ export function AiSpeakingExaminer({
                 value={candidateNotes}
                 onChange={(e) => setCandidateNotes(e.target.value)}
                 placeholder="Bullet point keywords, idioms, or key details for your cue card response…"
-                className="w-full rounded-xl border border-black/10 bg-white p-3 text-xs text-black placeholder:text-black/50 focus:border-black/20 focus:outline-none"
+                className="w-full rounded-none border border-black/10 bg-white p-3 text-xs text-black placeholder:text-black/50 focus:border-black/20 focus:outline-none"
                 rows={3}
               />
             </div>
@@ -357,10 +357,10 @@ export function AiSpeakingExaminer({
       </div>
 
       {/* Candidate Recording Station */}
-      <div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-8  space-y-6">
+      <div className="rounded-none border border-black/10 bg-white p-6 sm:p-8  space-y-6">
         <div className="flex items-center justify-between border-b border-black/10 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl border border-black/10 bg-[#fafafa] text-black">
+            <div className="flex size-10 items-center justify-center rounded-none border border-black/10 bg-[#fafafa] text-black">
               <User className="size-5" />
             </div>
             <div>
@@ -380,7 +380,7 @@ export function AiSpeakingExaminer({
             <Button
               onClick={() => void handleStartRecording()}
               disabled={disabled || recordingState !== "idle"}
-              className="cursor-pointer rounded-2xl bg-black px-8 py-6 text-base font-medium text-white hover:bg-black/80 disabled:opacity-60  active:scale-95 transition-all"
+              className="cursor-pointer rounded-none bg-black px-8 py-6 text-base font-medium text-white hover:bg-black/80 disabled:opacity-60  active:scale-95 transition-all"
             >
               <Mic className="size-5 mr-2 text-rose-600" />
               <span>Start Speaking & Record</span>
@@ -423,7 +423,7 @@ export function AiSpeakingExaminer({
                 variant="destructive"
                 onClick={() => void handleStopRecording()}
                 disabled={recordingState !== "recording"}
-                className="cursor-pointer rounded-xl px-6 py-2.5 text-sm font-medium shadow-lg disabled:opacity-60"
+                className="cursor-pointer rounded-none px-6 py-2.5 text-sm font-medium shadow-lg disabled:opacity-60"
               >
                 <Square className="size-4 mr-2" />
                 <span>Stop Recording & Finish Response</span>
@@ -432,7 +432,7 @@ export function AiSpeakingExaminer({
           )}
 
           {recordingState === "recorded" && audioUrl && (
-            <div className="w-full max-w-lg space-y-4 rounded-2xl border border-black/10 bg-[#fafafa] p-5">
+            <div className="w-full max-w-lg space-y-4 rounded-none border border-black/10 bg-[#fafafa] p-5">
               <div className="flex items-center justify-between text-xs font-mono text-black/70">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="size-4" /> RESPONSE CAPTURED ({formatSec(recordingSeconds)})
@@ -440,7 +440,7 @@ export function AiSpeakingExaminer({
                 <span className="text-black/55">READY FOR EVALUATION</span>
               </div>
 
-              <audio controls src={audioUrl} className="w-full rounded-lg" />
+              <audio controls src={audioUrl} className="w-full rounded-none" />
 
               <div className="flex items-center justify-between pt-1">
                 <p className="text-xs text-black/55">Your recording will be transcribed and scored by AI agents.</p>
@@ -490,7 +490,7 @@ export function AiSpeakingExaminer({
                     setLevels(Array(16).fill(0))
                     playExaminerVoice(q.prompt)
                   }}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+                  className={`rounded-none px-3 py-1.5 text-xs font-medium transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                     activeQuestionIndex === idx
                       ? "border border-black bg-black text-white"
                       : "border border-black/10 bg-[#fafafa] text-black/60 hover:text-black hover:bg-[#f4f4f4]"

@@ -170,12 +170,12 @@ export default function CertificatesPage() {
         )}
       </Button>
       {issueError && (
-        <p role="alert" className="text-xs text-warning bg-warning/10 border border-warning/30 rounded-lg px-3 py-2">
+        <p role="alert" className="text-xs text-warning bg-warning/10 border border-warning/30 rounded-none px-3 py-2">
           {issueError}
         </p>
       )}
       {actionError && (
-        <p role="alert" className="text-xs text-destructive bg-destructive/10 border border-destructive/30 rounded-lg px-3 py-2">
+        <p role="alert" className="text-xs text-destructive bg-destructive/10 border border-destructive/30 rounded-none px-3 py-2">
           {actionError}
         </p>
       )}
@@ -194,14 +194,14 @@ export default function CertificatesPage() {
 
         {loading && (
           <div className="space-y-3" role="status" aria-live="polite">
-            <div className="h-28 rounded-xl bg-border/40 animate-pulse" aria-hidden />
-            <div className="h-28 rounded-xl bg-border/40 animate-pulse" aria-hidden />
+            <div className="h-28 rounded-none bg-border/40 animate-pulse" aria-hidden />
+            <div className="h-28 rounded-none bg-border/40 animate-pulse" aria-hidden />
             <span className="sr-only">Loading certificates…</span>
           </div>
         )}
 
         {!loading && error && (
-          <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
+          <div className="rounded-none border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
             <AlertCircle className="h-6 w-6 text-destructive mx-auto" aria-hidden />
             <p className="text-sm text-destructive">{error}</p>
             <Button variant="outline" size="sm" onClick={() => retry()}>
@@ -211,7 +211,7 @@ export default function CertificatesPage() {
         )}
 
         {!loading && !error && certificates?.length === 0 && (
-          <div className="rounded-xl border border-dashed border-border bg-card p-8 sm:p-12 text-center space-y-4">
+          <div className="rounded-none border border-dashed border-border bg-card p-8 sm:p-12 text-center space-y-4">
             <div className="mx-auto w-12 h-12 rounded-none bg-primary/10 flex items-center justify-center">
               <Award className="h-5 w-5 text-primary" aria-hidden />
             </div>
@@ -223,7 +223,7 @@ export default function CertificatesPage() {
               </p>
             </div>
             {eligibility && (
-              <div className="mx-auto w-full max-w-md rounded-lg border border-border bg-surface-subtle p-3 text-left">
+              <div className="mx-auto w-full max-w-md rounded-none border border-border bg-surface-subtle p-3 text-left">
                 <p className="text-xs font-medium mb-2">
                   {eligibility.completedCount} of {eligibility.requiredCount} skills complete
                 </p>
@@ -264,11 +264,11 @@ export default function CertificatesPage() {
                   key={cert.id}
                   role="group"
                   aria-label={`Certificate ${cert.certificateNumber}`}
-                  className="rounded-xl border border-border bg-card p-5 space-y-4"
+                  className="rounded-none border border-border bg-card p-5 space-y-4"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
-                      <div className="shrink-0 w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <div className="shrink-0 w-10 h-10 rounded-none bg-primary/10 flex items-center justify-center">
                         {isRevoked ? (
                           <ShieldAlert className="h-5 w-5 text-destructive" aria-hidden />
                         ) : (

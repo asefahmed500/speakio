@@ -152,14 +152,14 @@ export default function AgentOpsPage() {
         {loading && (
           <div className="space-y-3" role="status" aria-live="polite">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-16 rounded-xl bg-border/40 animate-pulse" aria-hidden />
+              <div key={i} className="h-16 rounded-none bg-border/40 animate-pulse" aria-hidden />
             ))}
             <span className="sr-only">Loading runs…</span>
           </div>
         )}
 
         {!loading && error && (
-          <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
+          <div className="rounded-none border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
             <AlertCircle className="h-6 w-6 text-destructive mx-auto" aria-hidden />
             <p className="text-sm text-destructive">{error}</p>
             <Button variant="outline" size="sm" onClick={() => retryFetch()}>
@@ -169,7 +169,7 @@ export default function AgentOpsPage() {
         )}
 
         {!loading && !error && runs && runs.length === 0 && (
-          <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center space-y-2">
+          <div className="rounded-none border border-dashed border-border bg-card p-8 text-center space-y-2">
             <h2 className="text-base font-semibold">No agent runs yet</h2>
             <p className="text-sm text-muted-foreground">
               Runs appear here once students submit writing or speaking tests for AI scoring.
@@ -189,7 +189,7 @@ export default function AgentOpsPage() {
             {retryState && (
               <p
                 role="status"
-                className={`rounded-lg border px-3 py-2 text-xs ${
+                className={`rounded-none border px-3 py-2 text-xs ${
                   retryState.ok
                     ? "border-success/30 bg-success/10 text-success"
                     : "border-destructive/30 bg-destructive/10 text-destructive"
@@ -203,7 +203,7 @@ export default function AgentOpsPage() {
               {runs.map((run) => (
                 <li
                   key={run.id}
-                  className="rounded-xl border border-border bg-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="rounded-none border border-border bg-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -293,7 +293,7 @@ export default function AgentOpsPage() {
               <Row label="Duration" value={`${(detail.durationMs / 1000).toFixed(2)}s`} />
             </dl>
             {detail.error && (
-              <div className="rounded-lg border border-destructive/30 bg-destructive/10 text-destructive text-xs px-3 py-2">
+              <div className="rounded-none border border-destructive/30 bg-destructive/10 text-destructive text-xs px-3 py-2">
                 {detail.error}
               </div>
             )}
@@ -306,7 +306,7 @@ export default function AgentOpsPage() {
                   {detail.steps.map((step) => (
                     <li
                       key={step.id}
-                      className="flex items-center justify-between rounded-lg bg-surface-subtle border border-border px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-none bg-surface-subtle border border-border px-3 py-2 text-xs"
                     >
                       <span className="font-mono">{step.stepName}</span>
                       <span className="text-muted-foreground tabular-nums">
@@ -348,7 +348,7 @@ export default function AgentOpsPage() {
 
 function Stat({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-4">
+    <div className="rounded-none border border-border bg-card p-4">
       <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
       <p className={`mt-1 text-2xl font-semibold tabular-nums ${highlight ? "text-destructive" : ""}`}>
         {value}

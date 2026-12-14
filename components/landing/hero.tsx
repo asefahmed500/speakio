@@ -110,7 +110,7 @@ function FloatingHeader() {
             so links never pop in and the shape never jumps. */}
         <nav
           className={cn(
-            "hidden items-center gap-1 rounded-2xl border p-1.5 backdrop-blur-md transition-colors duration-300 md:flex",
+            "hidden items-center gap-1 rounded-none border p-1.5 backdrop-blur-md transition-colors duration-300 md:flex",
             scrolled
               ? "border-neutral-200 bg-white/85 shadow-sm shadow-black/5"
               : "border-white/15 bg-white/10"
@@ -123,7 +123,7 @@ function FloatingHeader() {
                 key={link.label}
                 href={link.href}
                 className={cn(
-                  "rounded-xl px-3.5 py-2 text-sm transition-colors",
+                  "rounded-none px-3.5 py-2 text-sm transition-colors",
                   scrolled
                     ? "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
                     : "text-white/80 hover:bg-white/10 hover:text-white"
@@ -136,14 +136,14 @@ function FloatingHeader() {
           {sessionRole === "loading" ? (
             <span
               aria-live="polite"
-              className="rounded-xl bg-white px-4 py-2 text-sm font-medium text-black opacity-80"
+              className="rounded-none bg-white px-4 py-2 text-sm font-medium text-black opacity-80"
             >
               {authLabel}
             </span>
           ) : (
             <Link
               href={authHref}
-              className="rounded-xl bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-neutral-200"
+              className="rounded-none bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-neutral-200"
             >
               {authLabel}
             </Link>
@@ -174,14 +174,14 @@ function FloatingHeader() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.25, ease: EASE }}
-                className="absolute right-0 top-12 w-48 rounded-2xl border border-white/15 bg-[#0B0E14]/95 p-2 backdrop-blur-md"
+                className="absolute right-0 top-12 w-48 rounded-none border border-white/15 bg-[#0B0E14]/95 p-2 backdrop-blur-md"
               >
                 {NAV_LINKS.map((link) => (
                   <Link
                     key={link.label}
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded-xl px-3.5 py-2.5 text-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                    className="block rounded-none px-3.5 py-2.5 text-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -189,7 +189,7 @@ function FloatingHeader() {
                 {sessionRole === "loading" ? (
                   <span
                     aria-live="polite"
-                    className="mt-1 block rounded-xl bg-white px-3.5 py-2.5 text-center text-sm font-medium text-black opacity-80"
+                    className="mt-1 block rounded-none bg-white px-3.5 py-2.5 text-center text-sm font-medium text-black opacity-80"
                   >
                     {authLabel}
                   </span>
@@ -197,7 +197,7 @@ function FloatingHeader() {
                   <Link
                     href={authHref}
                     onClick={() => setMenuOpen(false)}
-                    className="mt-1 block rounded-xl bg-white px-3.5 py-2.5 text-center text-sm font-medium text-black"
+                    className="mt-1 block rounded-none bg-white px-3.5 py-2.5 text-center text-sm font-medium text-black"
                   >
                     {authLabel}
                   </Link>
@@ -254,7 +254,7 @@ export function Hero() {
         >
           <ButtonLink
             href="/register"
-            className="mt-10 h-12 cursor-pointer rounded-2xl bg-white px-8 text-base font-medium text-black hover:bg-neutral-200 focus-visible:ring-white/40 lg:h-14 lg:px-10"
+            className="mt-10 h-12 cursor-pointer rounded-none bg-white px-8 text-base font-medium text-black hover:bg-neutral-200 focus-visible:ring-white/40 lg:h-14 lg:px-10"
           >
             Start practising free
           </ButtonLink>
@@ -277,7 +277,7 @@ export function Hero() {
             <motion.span
               key={capability}
               className={cn(
-                "rounded-2xl border border-white/40 px-4 py-2 text-xs text-white/85 sm:px-5 sm:py-2.5 sm:text-sm"
+                "rounded-none border border-white/40 px-4 py-2 text-xs text-white/85 sm:px-5 sm:py-2.5 sm:text-sm"
               )}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

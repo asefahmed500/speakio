@@ -404,7 +404,7 @@ export default function TakeTestPage() {
           </p>
           <Link
             href="/skills/listening"
-            className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-neutral-200"
+            className="inline-flex items-center justify-center rounded-none bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-neutral-200"
           >
             Browse Practice Tests
           </Link>
@@ -425,7 +425,7 @@ export default function TakeTestPage() {
           </p>
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-neutral-200"
+            className="inline-flex items-center justify-center rounded-none bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-neutral-200"
           >
             Back to Dashboard
           </Link>
@@ -443,7 +443,7 @@ export default function TakeTestPage() {
           <p className="text-sm text-red-700">{loadError ?? "An unexpected error occurred."}</p>
           <Button
             onClick={() => window.location.reload()}
-            className="rounded-xl bg-white text-black hover:bg-neutral-200"
+            className="rounded-none bg-white text-black hover:bg-neutral-200"
           >
             Retry Connection
           </Button>
@@ -476,9 +476,9 @@ export default function TakeTestPage() {
       />
 
       {/* Official IELTS Computer-Delivered Header */}
-      <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground font-mono font-bold text-xs">
+      <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-xl px-4 sm:px-6 py-2 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
+          <div className="hidden sm:flex size-9 shrink-0 items-center justify-center rounded-none border border-border bg-card text-foreground font-mono font-bold text-xs">
             IELTS
           </div>
           <div className="min-w-0">
@@ -496,9 +496,9 @@ export default function TakeTestPage() {
         </div>
 
         {/* Center: Official Countdown Timer */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <div
-            className={`flex items-center gap-2 rounded-xl px-3.5 py-1.5 border font-mono text-sm font-semibold tabular-nums shadow-inner transition-colors ${
+            className={`flex items-center gap-2 rounded-none px-3 sm:px-3.5 py-1.5 border font-mono text-xs sm:text-sm font-semibold tabular-nums shadow-inner transition-colors ${
               secondsLeft !== null && secondsLeft <= 120
                 ? "border-red-500/50 bg-red-500/10 text-red-700 animate-pulse"
                 : secondsLeft !== null && secondsLeft <= 300
@@ -548,7 +548,7 @@ export default function TakeTestPage() {
         }`}
       >
         {draftRestored && (
-          <div className="rounded-xl border border-primary/30 bg-muted text-foreground text-xs px-4 py-2.5 flex items-center gap-2">
+          <div className="rounded-none border border-primary/30 bg-muted text-foreground text-xs px-4 py-2.5 flex items-center gap-2">
             <CheckCircle2 className="size-4 shrink-0 text-muted-foreground" />
             <span>Your unsaved progress from a previous session was securely restored.</span>
           </div>
@@ -557,7 +557,7 @@ export default function TakeTestPage() {
         {bannerError && (
           <div
             role="alert"
-            className="rounded-xl border border-red-500/30 bg-red-500/10 text-red-700 text-xs px-4 py-3 flex items-start gap-2.5"
+            className="rounded-none border border-red-500/30 bg-red-500/10 text-red-700 text-xs px-4 py-3 flex items-start gap-2.5"
           >
             <AlertCircle className="size-4 shrink-0 mt-0.5 text-red-700" />
             <span>{bannerError}</span>
@@ -581,7 +581,7 @@ export default function TakeTestPage() {
                 }
               }}
             />
-            <div className="rounded-2xl border border-border bg-surface-subtle p-5 space-y-3">
+            <div className="rounded-none border border-border bg-surface-subtle p-5 space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs font-medium text-muted-foreground">
                   No microphone? Type your spoken answer instead — free AI review, no audio service needed.
@@ -616,7 +616,7 @@ export default function TakeTestPage() {
         {isWriting && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left: Task Prompt & Stimulus */}
-            <div className="lg:col-span-5 rounded-3xl border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
+            <div className="lg:col-span-5 rounded-none border border-border bg-surface-subtle p-4 sm:p-6 backdrop-blur-xl space-y-4">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <span className="text-xs font-mono tracking-widest text-muted-foreground uppercase">
                   WRITING TASK STIMULUS
@@ -627,12 +627,12 @@ export default function TakeTestPage() {
               {test.questions.map((q) => (
                 <div key={q.id} className="space-y-3">
                   {q.passage && (
-                    <div className="rounded-2xl border border-border bg-surface-subtle p-4 text-xs leading-relaxed text-muted-foreground whitespace-pre-line font-serif">
+                    <div className="rounded-none border border-border bg-surface-subtle p-4 text-xs leading-relaxed text-muted-foreground whitespace-pre-line font-serif">
                       {q.passage}
                     </div>
                   )}
                   <div className="text-sm font-medium leading-relaxed text-foreground/95">{q.prompt}</div>
-                  <div className="rounded-xl border border-border bg-surface-subtle p-3 text-[11px] text-muted-foreground space-y-1">
+                  <div className="rounded-none border border-border bg-surface-subtle p-3 text-[11px] text-muted-foreground space-y-1">
                     <p className="font-semibold text-muted-foreground">IELTS Writing Guidelines:</p>
                     <p>• Task 1: Minimum 150 words (20 minutes recommended).</p>
                     <p>• Task 2: Minimum 250 words (40 minutes recommended).</p>
@@ -643,14 +643,14 @@ export default function TakeTestPage() {
             </div>
 
             {/* Right: Candidate Writing Desk */}
-            <div className="lg:col-span-7 rounded-3xl border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
+            <div className="lg:col-span-7 rounded-none border border-border bg-surface-subtle p-4 sm:p-6 backdrop-blur-xl space-y-4">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                   ESSAY RESPONSE
                 </span>
                 <div className="flex items-center gap-2">
                   <span
-                    className={`font-mono text-xs px-2.5 py-0.5 rounded-full border ${
+                    className={`font-mono text-xs px-2.5 py-0.5 rounded-none border ${
                       essayWordCount >= 150
                         ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-700"
                         : essayWordCount >= 20
@@ -673,7 +673,7 @@ export default function TakeTestPage() {
                   value={answers[q.id] ?? ""}
                   onChange={(e) => setAnswer(q.id, e.target.value)}
                   placeholder="Type your IELTS essay here. Focus on formal academic register, clear paragraphing, and evidence…"
-                  className="min-h-[460px] rounded-2xl border-border bg-surface-subtle text-sm leading-relaxed text-foreground placeholder:text-foreground/30 focus:border-primary/40 focus:ring-1 focus:ring-cyan-400/30 p-4 font-sans"
+                  className="min-h-[320px] sm:min-h-[460px] rounded-none border-border bg-surface-subtle text-sm leading-relaxed text-foreground placeholder:text-foreground/30 focus:border-primary/40 focus:ring-1 focus:ring-cyan-400/30 p-4 font-sans"
                 />
               ))}
 
@@ -694,7 +694,7 @@ export default function TakeTestPage() {
               sectionTitle={test.title}
             />
 
-            <div className="rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-6">
+            <div className="rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-xl space-y-6">
               <div className="flex items-center justify-between border-b border-border pb-4">
                 <h2 className="text-base font-semibold text-foreground">Questions 1 to {test.questions.length}</h2>
                 <span className="text-xs font-mono text-muted-foreground">LISTEN & ANSWER</span>
@@ -705,7 +705,7 @@ export default function TakeTestPage() {
                   <div
                     key={q.id}
                     id={`question-card-${q.id}`}
-                    className={`rounded-2xl border p-5 transition-all ${
+                    className={`rounded-none border p-5 transition-all ${
                       idx === currentQuestionIndex
                         ? "border-primary/40 bg-surface-subtle shadow-lg "
                         : "border-border bg-surface-subtle"
@@ -728,7 +728,7 @@ export default function TakeTestPage() {
                               <label
                                 key={optId}
                                 htmlFor={optId}
-                                className={`flex items-center gap-3 rounded-xl border p-3 text-xs cursor-pointer transition-all ${
+                                className={`flex items-center gap-3 rounded-none border p-3 text-xs cursor-pointer transition-all ${
                                   selected
                                     ? "border-black bg-black/5 text-foreground font-medium"
                                     : "border-border bg-surface-subtle text-muted-foreground hover:bg-surface-subtle hover:text-foreground"
@@ -755,7 +755,7 @@ export default function TakeTestPage() {
                           value={answers[q.id] ?? ""}
                           onChange={(e) => setAnswer(q.id, e.target.value)}
                           placeholder="Type answer here (e.g. word or number)…"
-                          className="h-10 rounded-xl border-border bg-surface-subtle text-xs text-foreground placeholder:text-foreground/30"
+                          className="h-10 rounded-none border-border bg-surface-subtle text-xs text-foreground placeholder:text-foreground/30"
                         />
                       )}
                     </div>
@@ -770,7 +770,7 @@ export default function TakeTestPage() {
         {isReading && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left: Reading Passage with font tools */}
-            <div className="lg:col-span-6 rounded-3xl border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4 max-h-[75vh] overflow-y-auto">
+            <div className="lg:col-span-6 rounded-none border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4 max-h-[75vh] overflow-y-auto">
               <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-card/95 backdrop-blur-md pb-3 pt-1">
                 <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                   READING PASSAGE
@@ -779,7 +779,7 @@ export default function TakeTestPage() {
                   <button
                     type="button"
                     onClick={() => setReadingFontSize(readingFontSize === "normal" ? "large" : "normal")}
-                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-subtle px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-none border border-border bg-surface-subtle px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
                   >
                     <ZoomIn className="size-3" />
                     <span>{readingFontSize === "normal" ? "Larger Font" : "Standard Font"}</span>
@@ -806,7 +806,7 @@ export default function TakeTestPage() {
                 <div
                   key={q.id}
                   id={`question-card-${q.id}`}
-                  className="rounded-2xl border border-border bg-surface-subtle p-5 backdrop-blur-xl space-y-3"
+                  className="rounded-none border border-border bg-surface-subtle p-5 backdrop-blur-xl space-y-3"
                 >
                   <p className="text-sm font-medium text-foreground/95 leading-relaxed">
                     <span className="font-mono text-muted-foreground mr-2">{idx + 1}.</span>
@@ -822,7 +822,7 @@ export default function TakeTestPage() {
                           <label
                             key={optId}
                             htmlFor={optId}
-                            className={`flex items-center gap-2.5 rounded-xl border p-3 text-xs cursor-pointer transition-all ${
+                            className={`flex items-center gap-2.5 rounded-none border p-3 text-xs cursor-pointer transition-all ${
                               selected
                                 ? "border-primary bg-cyan-400/15 text-foreground font-medium"
                                 : "border-border bg-surface-subtle text-muted-foreground hover:bg-surface-subtle hover:text-foreground"
@@ -849,7 +849,7 @@ export default function TakeTestPage() {
                       value={answers[q.id] ?? ""}
                       onChange={(e) => setAnswer(q.id, e.target.value)}
                       placeholder="Type your answer…"
-                      className="h-10 rounded-xl border-border bg-surface-subtle text-xs text-foreground placeholder:text-foreground/30"
+                      className="h-10 rounded-none border-border bg-surface-subtle text-xs text-foreground placeholder:text-foreground/30"
                     />
                   )}
                 </div>
@@ -859,8 +859,8 @@ export default function TakeTestPage() {
         )}
 
         {/* Global Submit Action Bar */}
-        <div className="rounded-3xl border border-border bg-surface-subtle p-5 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
-          <div className="space-y-1">
+        <div className="rounded-none border border-border bg-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="space-y-1.5">
             <h4 className="text-sm font-semibold text-foreground">Ready to complete your examination?</h4>
             <p className="text-xs text-muted-foreground">
               {isWriting
@@ -875,12 +875,32 @@ export default function TakeTestPage() {
                       : "Record your answer to any question, or type at least 40 words for a free text-based review."
                   : `${answeredCount} of ${test.questions.length} questions completed.`}
             </p>
+            {!isWriting && !isSpeaking && answeredCount < test.questions.length && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[11px] font-medium text-amber-700">
+                  <AlertCircle className="size-3" aria-hidden />
+                  {test.questions.length - answeredCount} unanswered
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const index = test.questions.findIndex(
+                      (q) => (answers[q.id] ?? "").trim().length === 0
+                    );
+                    if (index >= 0) selectQuestion(index);
+                  }}
+                  className="border border-border bg-card px-2 py-1 text-[11px] font-medium text-foreground hover:border-foreground/30 hover:bg-muted cursor-pointer"
+                >
+                  Review first unanswered
+                </button>
+              </div>
+            )}
           </div>
 
           <Button
             onClick={() => void doSubmit(false)}
             disabled={!canSubmit || isSubmitting}
-            className="cursor-pointer rounded-xl bg-white px-6 py-2.5 text-sm font-medium text-black hover:bg-neutral-200 disabled:opacity-40 transition-all shadow-md shrink-0"
+            className="cursor-pointer rounded-none px-6 py-2.5 text-sm font-medium disabled:opacity-40 transition-all shrink-0"
           >
             {isSubmitting ? (
               <Loader2 className="size-4 mr-1.5 animate-spin" aria-hidden />

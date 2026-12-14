@@ -34,9 +34,12 @@ test.describe("ADMIN — staff workflows, RBAC and content controls", () => {
     await roleDialog.getByRole("button", { name: "Grant admin access" }).click();
     await expect.poll(() => userInDb(email)?.role).toBe("ADMIN");
 
-    // Remove admin access again.
+    // Remove admin access again. Wait for the row to reflect the confirmed
+    // grant first, otherwise selecting USER is a no-op on the stale select.
     await expect(row).toBeVisible({ timeout: 30_000 });
-    await row.getByRole("combobox", { name: /Change role for/ }).selectOption("USER");
+    const roleSelect = row.getByRole("combobox", { name: /Change role for/ });
+    await expect(roleSelect).toHaveValue("ADMIN", { timeout: 30_000 });
+    await roleSelect.selectOption("USER");
     const removeDialog = page.getByRole("dialog", { name: /Remove administrator access/ });
     await expect(removeDialog).toBeVisible();
     await removeDialog.getByRole("button", { name: "Remove admin access" }).click();

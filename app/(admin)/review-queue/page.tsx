@@ -143,12 +143,12 @@ export default function AiReviewMonitorPage() {
         </div>
 
         {notice && (
-          <div role="status" className="rounded-lg border border-success/30 bg-success/10 text-xs px-3 py-2.5 text-emerald-900 flex items-center gap-2">
+          <div role="status" className="rounded-none border border-success/30 bg-success/10 text-xs px-3 py-2.5 text-emerald-900 flex items-center gap-2">
             {notice}
           </div>
         )}
         {error && (
-          <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
+          <div className="rounded-none border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
             <AlertCircle className="h-6 w-6 text-destructive mx-auto" aria-hidden />
             <p className="text-sm text-destructive">{error}</p>
             <Button variant="outline" size="sm" onClick={() => void fetchQueue(statusTab)}>
@@ -162,14 +162,14 @@ export default function AiReviewMonitorPage() {
         {loading && !items && (
           <div className="space-y-2" role="status" aria-live="polite">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-24 rounded-xl bg-border/40 animate-pulse" aria-hidden />
+              <div key={i} className="h-24 rounded-none bg-border/40 animate-pulse" aria-hidden />
             ))}
             <span className="sr-only">Loading review trail…</span>
           </div>
         )}
 
         {!loading && items && items.length === 0 && (
-          <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
+          <div className="rounded-none border border-dashed border-border bg-card p-8 text-center">
             <h2 className="text-base font-semibold">No AI reviews yet</h2>
           </div>
         )}
@@ -177,7 +177,7 @@ export default function AiReviewMonitorPage() {
         {items && items.length > 0 && (
           <ul className="space-y-2">
             {items.map((item) => (
-              <li key={item.id} className="rounded-xl border border-border bg-card p-4 space-y-2.5">
+              <li key={item.id} className="rounded-none border border-border bg-card p-4 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -252,7 +252,7 @@ export default function AiReviewMonitorPage() {
           <div
             ref={overrideDialogRef}
             tabIndex={-1}
-            className="w-full max-w-md rounded-xl border border-border bg-card p-5 space-y-4 outline-none"
+            className="w-full max-w-md rounded-none border border-border bg-card p-5 space-y-4 outline-none"
           >
             <div>
               <h2 className="text-sm font-semibold">Override AI band</h2>
@@ -270,7 +270,7 @@ export default function AiReviewMonitorPage() {
                     type="button"
                     onClick={() => setOverrideBand(band)}
                     aria-pressed={overrideBand === band}
-                    className={`rounded-lg py-2 text-xs font-medium border transition-colors cursor-pointer ${
+                    className={`rounded-none py-2 text-xs font-medium border transition-colors cursor-pointer ${
                       overrideBand === band
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border bg-surface-subtle hover:bg-card"

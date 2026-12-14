@@ -61,8 +61,13 @@ async function run() {
         params = [key];
         break;
       case 'cert':
-        sql = `select "certificateNumber", "verificationCode", status, "overallBand"
-               from certificates order by "issuedAt" desc limit 1`;
+        sql = key
+          ? `select c.id, c."userId", c."certificateNumber", c."verificationCode", c.status, c."overallBand"
+             from certificates c join users u on u.id = c."userId"
+             where lower(u.email) = lower($1) order by c."issuedAt" desc limit 1`
+          : `select id, "userId", "certificateNumber", "verificationCode", status, "overallBand"
+             from certificates order by "issuedAt" desc limit 1`;
+        params = key ? [key] : [];
         break;
       case 'counts':
         sql = `select

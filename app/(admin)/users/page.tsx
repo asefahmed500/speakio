@@ -88,6 +88,12 @@ export default function UsersAdminPage() {
       return
     }
     setSuccessInfo(`${user.name} is now ${role}`)
+    // Apply the server-confirmed role to the row immediately. Waiting for the
+    // debounced refetch left the <select> showing the old value, so a quick
+    // follow-up change looked like a no-op and the admin had to refresh.
+    setUsers((prev) =>
+      prev?.map((u) => (u.id === user.id ? { ...u, role: role as "USER" | "ADMIN" } : u)) ?? prev
+    )
     void fetchUsers()
   }
 
@@ -132,14 +138,14 @@ export default function UsersAdminPage() {
         </div>
 
         {successInfo && (
-          <div role="status" className="rounded-lg border border-success/30 bg-success/10 text-xs px-3 py-2.5 flex items-center gap-2 text-emerald-900">
+          <div role="status" className="rounded-none border border-success/30 bg-success/10 text-xs px-3 py-2.5 flex items-center gap-2 text-emerald-900">
             <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0" aria-hidden />
             {successInfo}
           </div>
         )}
 
         {/* Filters */}
-        <div className="rounded-xl border border-border bg-card p-4 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-3">
+        <div className="rounded-none border border-border bg-card p-4 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" aria-hidden />
             <Input
@@ -154,7 +160,7 @@ export default function UsersAdminPage() {
             aria-label="Filter by role"
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="h-10 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring"
+            className="h-10 rounded-none border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring"
           >
             <option value="" className="bg-card text-foreground">All roles</option>
             {ROLES.map((r) => (
@@ -165,7 +171,7 @@ export default function UsersAdminPage() {
             aria-label="Filter by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-10 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring"
+            className="h-10 rounded-none border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring"
           >
             <option value="" className="bg-card text-foreground">All statuses</option>
             <option value="ACTIVE" className="bg-card text-foreground">Active</option>
@@ -177,7 +183,7 @@ export default function UsersAdminPage() {
         </div>
 
         {error && (
-          <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
+          <div className="rounded-none border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
             <AlertCircle className="h-6 w-6 text-destructive mx-auto" aria-hidden />
             <p className="text-sm text-destructive">{error}</p>
             <Button variant="outline" size="sm" onClick={() => void fetchUsers()}>Retry</Button>
@@ -187,20 +193,20 @@ export default function UsersAdminPage() {
         {loading && !users && (
           <div className="space-y-2" role="status" aria-live="polite">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-16 rounded-xl bg-border/40 animate-pulse" aria-hidden />
+              <div key={i} className="h-16 rounded-none bg-border/40 animate-pulse" aria-hidden />
             ))}
           </div>
         )}
 
         {!loading && users && users.length === 0 && (
-          <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
+          <div className="rounded-none border border-dashed border-border bg-card p-8 text-center">
             <h2 className="text-base font-semibold">No users match</h2>
             <p className="text-sm text-muted-foreground mt-1">Adjust the search or filters.</p>
           </div>
         )}
 
         {users && users.length > 0 && (
-          <div className="rounded-xl border border-border bg-card overflow-x-auto">
+          <div className="rounded-none border border-border bg-card overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-[11px] uppercase tracking-wider text-muted-foreground">
@@ -230,7 +236,7 @@ export default function UsersAdminPage() {
                           const next = e.target.value as "USER" | "ADMIN"
                           if (next !== user.role) setRoleTarget({ user, role: next })
                         }}
-                        className="h-8 rounded-lg border border-input bg-transparent px-2 text-xs outline-none focus-visible:border-ring cursor-pointer"
+                        className="h-8 rounded-none border border-input bg-transparent px-2 text-xs outline-none focus-visible:border-ring cursor-pointer"
                       >
                         {ROLES.map((r) => (
                           <option key={r} value={r} className="bg-card text-foreground">{r}</option>

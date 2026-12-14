@@ -44,7 +44,7 @@ function SkillCarouselCard() {
 
   return (
     <motion.div
-      className="relative flex h-[585px] flex-1 flex-col overflow-hidden rounded-3xl bg-[#10192B]"
+      className="relative flex h-[585px] flex-1 flex-col overflow-hidden rounded-none bg-[#10192B]"
       onViewportEnter={onViewportEnter}
       viewport={{ once: true, amount: 0.2 }}
     >
@@ -80,7 +80,7 @@ function SkillCarouselCard() {
                   setUserSelected(true)
                 }}
                 className={cn(
-                  "flex cursor-pointer items-center gap-3 rounded-2xl px-4 backdrop-blur-md",
+                  "flex cursor-pointer items-center gap-3 rounded-none px-4 backdrop-blur-md",
                   isActive
                     ? "w-[min(300px,74vw)] bg-white/25 shadow-lg shadow-black/25"
                     : "w-[min(261px,70vw)] bg-white/15"
@@ -96,7 +96,7 @@ function SkillCarouselCard() {
                   {isActive && (
                     <motion.span
                       layoutId="skill-orb"
-                      className="flex size-9 items-center justify-center rounded-xl bg-white text-[#10192B]"
+                      className="flex size-9 items-center justify-center rounded-none bg-white text-[#10192B]"
                       transition={SPRING}
                     >
                       <Icon className="size-4" />
@@ -154,7 +154,7 @@ function AiConversationCard() {
 
   return (
     <motion.div
-      className="relative flex h-[585px] flex-1 flex-col overflow-hidden rounded-3xl bg-[#141414] p-7 text-white"
+      className="relative flex h-[585px] flex-1 flex-col overflow-hidden rounded-none bg-[#141414] p-7 text-white"
       onViewportEnter={onViewportEnter}
       viewport={{ once: true, amount: 0.2 }}
     >
@@ -166,7 +166,7 @@ function AiConversationCard() {
 
       {/* AI message — interface loading impression. */}
       <motion.div
-        className="mt-8 max-w-[75%] rounded-2xl rounded-tl-md bg-[#FAFAFA14] p-4"
+        className="mt-8 max-w-[75%] rounded-none rounded-tl-md bg-[#FAFAFA14] p-4"
         initial={{ opacity: 0, y: 20 }}
         animate={started ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
@@ -176,7 +176,7 @@ function AiConversationCard() {
 
       {/* User message — skeleton that morphs into the real message. */}
       <motion.div
-        className="mt-4 ml-auto max-w-[75%] rounded-2xl rounded-tr-md p-4"
+        className="mt-4 ml-auto max-w-[75%] rounded-none rounded-tr-md p-4"
         initial={{ opacity: 0, y: 20 }}
         animate={
           started
@@ -269,7 +269,7 @@ function AdaptabilityCard() {
 
   return (
     <motion.div
-      className="relative flex h-[585px] flex-1 flex-col overflow-hidden rounded-3xl bg-[#9E948B] p-7 text-white"
+      className="relative flex h-[585px] flex-1 flex-col overflow-hidden rounded-none bg-[#9E948B] p-7 text-white"
       onViewportEnter={onViewportEnter}
       viewport={{ once: true, amount: 0.2 }}
     >
@@ -306,7 +306,7 @@ function AdaptabilityCard() {
           {CONFIG_ROWS.map((row, i) => (
             <motion.div
               key={row.label}
-              className="flex items-center justify-between rounded-2xl bg-white p-4"
+              className="flex items-center justify-between rounded-none bg-white p-4"
               initial={{ opacity: 0, y: 30 }}
               animate={started ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.55, delay: 1.1 + i * 0.18, ease: EASE }}

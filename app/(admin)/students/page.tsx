@@ -62,7 +62,7 @@ export default function StudentsPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-4">
+        <div className="rounded-none border border-border bg-card p-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" aria-hidden />
             <Input
@@ -76,7 +76,7 @@ export default function StudentsPage() {
         </div>
 
         {error && (
-          <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
+          <div className="rounded-none border border-destructive/30 bg-destructive/10 p-5 text-center space-y-3">
             <AlertCircle className="h-6 w-6 text-destructive mx-auto" aria-hidden />
             <p className="text-sm text-destructive">{error}</p>
             <Button variant="outline" size="sm" onClick={() => void fetchStudents()}>Retry</Button>
@@ -86,13 +86,13 @@ export default function StudentsPage() {
         {loading && !students && (
           <div className="space-y-2" role="status" aria-live="polite">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="h-16 rounded-xl bg-border/40 animate-pulse" aria-hidden />
+              <div key={i} className="h-16 rounded-none bg-border/40 animate-pulse" aria-hidden />
             ))}
           </div>
         )}
 
         {!loading && students && students.length === 0 && (
-          <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
+          <div className="rounded-none border border-dashed border-border bg-card p-8 text-center">
             <h2 className="text-base font-semibold">No students found</h2>
             <p className="text-sm text-muted-foreground mt-1">
               New registrations appear here automatically.
@@ -101,7 +101,7 @@ export default function StudentsPage() {
         )}
 
         {students && students.length > 0 && (
-          <div className="rounded-xl border border-border bg-card overflow-x-auto">
+          <div className="rounded-none border border-border bg-card overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-[11px] uppercase tracking-wider text-muted-foreground">
