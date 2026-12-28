@@ -5,7 +5,7 @@ function ServiceUnavailable() {
   return (
     <div className="min-h-screen flex items-center justify-center p-6">
       <div className="max-w-md text-center space-y-3">
-        <h1 className="text-xl font-semibold">Service unavailable</h1>
+        <h1 className="text-xl">Service unavailable</h1>
         <p className="text-sm text-muted-foreground">
           We could not verify your session because the Speakio service is not responding.
         </p>

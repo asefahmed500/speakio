@@ -136,14 +136,24 @@ function FloatingHeader() {
           {sessionRole === "loading" ? (
             <span
               aria-live="polite"
-              className="rounded-none bg-white px-4 py-2 text-sm font-medium text-black opacity-80"
+              className={cn(
+                "rounded-xl border px-4 py-2 text-sm opacity-80 backdrop-blur-md transition-colors duration-300",
+                scrolled
+                  ? "border-black/10 bg-white/70 text-neutral-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
+                  : "border-white/30 bg-white/20 text-white"
+              )}
             >
               {authLabel}
             </span>
           ) : (
             <Link
               href={authHref}
-              className="rounded-none bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-neutral-200"
+              className={cn(
+                "rounded-xl border px-4 py-2 text-sm backdrop-blur-md transition-colors duration-300",
+                scrolled
+                  ? "border-black/10 bg-white/70 text-neutral-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] hover:bg-white"
+                  : "border-white/30 bg-white/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] hover:bg-white/30"
+              )}
             >
               {authLabel}
             </Link>
@@ -189,7 +199,7 @@ function FloatingHeader() {
                 {sessionRole === "loading" ? (
                   <span
                     aria-live="polite"
-                    className="mt-1 block rounded-none bg-white px-3.5 py-2.5 text-center text-sm font-medium text-black opacity-80"
+                    className="mt-1 block rounded-xl border border-white/20 bg-white/15 px-3.5 py-2.5 text-center text-sm text-white opacity-80 backdrop-blur-md"
                   >
                     {authLabel}
                   </span>
@@ -197,7 +207,7 @@ function FloatingHeader() {
                   <Link
                     href={authHref}
                     onClick={() => setMenuOpen(false)}
-                    className="mt-1 block rounded-none bg-white px-3.5 py-2.5 text-center text-sm font-medium text-black"
+                    className="mt-1 block rounded-xl border border-white/20 bg-white/15 px-3.5 py-2.5 text-center text-sm text-white backdrop-blur-md transition-colors hover:bg-white/25"
                   >
                     {authLabel}
                   </Link>
@@ -254,7 +264,9 @@ export function Hero() {
         >
           <ButtonLink
             href="/register"
-            className="mt-10 h-12 cursor-pointer rounded-none bg-white px-8 text-base font-medium text-black hover:bg-neutral-200 focus-visible:ring-white/40 lg:h-14 lg:px-10"
+            variant="glass"
+            size="hero"
+            className="mt-10 border-white/30 bg-white/15 text-white shadow-[0_8px_32px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl hover:bg-white/25 hover:text-white focus-visible:ring-white/40"
           >
             Start practising free
           </ButtonLink>

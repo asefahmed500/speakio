@@ -20,7 +20,7 @@ export default defineConfig({
   ],
   globalSetup: "./tests/helpers/global-setup.ts",
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: process.env.PW_BASE_URL || "http://localhost:3000",
     headless: process.env.PW_HEADLESS === "1",
     browserName: "chromium",
     viewport: { width: 1440, height: 1000 },

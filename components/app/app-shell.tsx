@@ -156,7 +156,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
       <div className="fixed top-0 left-0 right-0 z-40 flex h-14 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur-sm md:hidden">
         <Link href="/dashboard" className="flex items-center gap-2" aria-label="Speakio dashboard">
           <SpeakioMark className="size-7" />
-          <span className="text-sm font-semibold tracking-tight">SPEAKIO</span>
+          <span className="text-sm tracking-tight">SPEAKIO</span>
         </Link>
         <SidebarPanelToggle />
       </div>
@@ -166,7 +166,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
           <Link href="/dashboard" className="flex items-center gap-3" aria-label="Speakio dashboard">
             <SpeakioMark className="size-8 shrink-0" />
             <div className="flex flex-col">
-              <span className="text-sm font-semibold tracking-tight">SPEAKIO</span>
+              <span className="text-sm tracking-tight">SPEAKIO</span>
               <span className="text-[10px] uppercase tracking-widest text-muted-foreground">IELTS Academic</span>
             </div>
           </Link>
@@ -191,7 +191,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
           <div className="flex items-center justify-between gap-2 border border-border bg-surface-subtle p-3">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="truncate text-xs font-semibold">{user.name}</span>
+                <span className="truncate text-xs">{user.name}</span>
                 <span className="border border-border bg-card px-1.5 py-0.5 text-[9px] uppercase text-muted-foreground">
                   {user.role}
                 </span>

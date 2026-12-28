@@ -1,0 +1,23 @@
+{
+  "id": "official-sample-reading-1",
+  "title": "Official Sample - Reading (replace with authorized content)",
+  "skill": "READING",
+  "moduleType": "ACADEMIC",
+  "timeLimitMinutes": 20,
+  "passage": "Paste the reading passage here (only content you have rights to use).",
+  "questions": [
+    {
+      "id": "osr1-q1",
+      "questionType": "MCQ",
+      "prompt": "Sample question?",
+      "options": ["A", "B", "C", "D"],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "osr1-q2",
+      "questionType": "COMPLETION",
+      "prompt": "Complete: The answer is ______.",
+      "acceptedAnswers": ["answer"]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "46081c65-11b7-42e8-8f54-3f55aee7f8d0",
+  "created_by": "53c29260-e88e-4ff8-9d7f-a9ccbffef935",
+  "title": "IELTS Academic Writing: Renewable Energy Trends & The Cashless Society (Band 8)",
+  "difficulty": "8",
+  "status": "published",
+  "tasks": [
+    {
+      "id": "f758809a-334b-43b8-a38a-0975cbdd785c",
+      "task_number": 1,
+      "task_type": "task1",
+      "title": "Writing Task 1: Renewable Electricity Generation",
+      "suggested_time": "20 mins",
+      "prompt": "The line graph below shows the percentage of electricity generated from renewable sources in four different regions (Europe, North America, Asia, and South America) between 2000 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "min_words": 150,
+      "max_words": "",
+      "image_url": "./ielts-writing-academic-band-8.0-test-001.png",
+      "figure_description": "A line graph titled 'Electricity Generation from Renewable Sources (2000-2020)'. The y-axis is labeled 'Percentage of Total Electricity' and ranges from 0% to 50% in increments of 10%. The x-axis represents years from 2000 to 2020 in 5-year increments (2000, 2005, 2010, 2015, 2020). There are four distinct lines representing four regions: Europe (blue solid line), South America (green dashed line), North America (red dotted line), and Asia (orange dash-dot line). Europe starts at 15% in 2000, rises steadily to 25% in 2010, and accelerates its growth to reach 45% by 2020. South America starts as the highest at 35% in 2000, dips slightly to 30% in 2010, and recovers to 40% in 2020. North America starts at 10% in 2000, remains relatively flat until 2010, and then rises to 20% by 2020. Asia begins at 5% in 2000, increases slowly to 10% in 2015, and reaches 15% in 2020. A legend is placed in the top-left corner. The background is white with light grey horizontal grid lines."
+    },
+    {
+      "id": "36659d3b-ab29-4268-a4e6-ad7a527c7941",
+      "task_number": 2,
+      "task_type": "task2",
+      "title": "Writing Task 2: Transition to a Cashless Society",
+      "suggested_time": "40 mins",
+      "prompt": "In many parts of the world, physical money is becoming increasingly obsolete as societies move towards fully digital payment systems. While some view this as a positive step towards a more secure and efficient economy, others believe it restricts personal freedom and disproportionately disadvantages vulnerable populations.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "min_words": 250,
+      "max_words": "",
+      "image_url": "",
+      "figure_description": ""
+    }
+  ]
+}

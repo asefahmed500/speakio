@@ -88,7 +88,8 @@ export function Testimonials() {
           <StaggerItem>
             <ButtonLink
               href="/register"
-              className="mt-6 h-12 cursor-pointer self-start rounded-none bg-black px-6 text-sm font-medium text-white hover:bg-neutral-800"
+              variant="glass"
+              className="mt-6 h-12 cursor-pointer self-start px-6 text-sm"
             >
               Create your account
               <ArrowRight className="ml-1 size-4" aria-hidden />
@@ -99,8 +100,8 @@ export function Testimonials() {
             <div className="h-[280px] overflow-hidden rounded-none sm:h-[351px]">
               <VoicePortrait />
             </div>
-            <div className="mt-4 rounded-none bg-[#F1F0EF] px-6 py-7 text-center">
-              <p className="font-display text-sm font-bold tracking-[0.3em] text-neutral-900">
+            <div className="mt-4 rounded-xl border border-black/[0.06] bg-white/70 px-6 py-7 text-center shadow-[inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-sm">
+              <p className="font-display text-sm tracking-[0.3em] text-neutral-900">
                 SPEAKIO
               </p>
               <p className="mt-1 text-[10px] tracking-[0.3em] text-neutral-500 uppercase">
@@ -134,14 +135,14 @@ export function Testimonials() {
           </StaggerItem>
           <StaggerItem>
             <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-neutral-200 pt-6">
-              <span className="flex items-center gap-2 text-xs font-medium text-neutral-900">
+              <span className="flex items-center gap-2 text-xs text-neutral-900">
                 <ShieldCheck className="size-4" aria-hidden /> Public verification
               </span>
               <Link
                 href="/verify"
-                className="text-xs font-medium text-neutral-500 hover:text-neutral-900"
+                className="text-xs text-neutral-500 hover:text-neutral-900"
               >
-                Look up a certificate →
+                Look up a certificate &rarr;
               </Link>
             </div>
           </StaggerItem>

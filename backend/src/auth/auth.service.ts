@@ -332,10 +332,16 @@ export class AuthService {
         dailyCommitmentMinutes: true,
         weakestSkill: true,
         studyPlanJson: true,
+        status: true,
         createdAt: true,
       },
     });
     if (!user) throw new UnauthorizedException('User not found');
+    if (user.status === 'SUSPENDED') {
+      throw new UnauthorizedException(
+        'This account is suspended. Contact support for assistance.',
+      );
+    }
     return user;
   }
 
