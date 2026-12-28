@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import React, { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
@@ -6,15 +6,20 @@ import {
   AlertCircle,
   ArrowRight,
   BookOpen,
+  ChevronRight,
+  Clock,
   FileText,
   Headphones,
   Mic,
-  Clock,
-  Sparkles,
   ShieldCheck,
-  ChevronRight,
+  Sparkles,
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
+import { Button, ButtonLink } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Skeleton } from "@/components/ui/skeleton"
 import { PageHeader } from "@/components/app/page-header"
 import { apiFetch } from "@/lib/api-client"
 
@@ -143,9 +148,8 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
   }
 
   return (
-    <div className="relative min-h-0 bg-background text-foreground">
-      <div className="w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-        {/* Skill hero: module copy + stats on the left, the skill's mascot on the right */}
+    <div className="min-h-0 bg-background text-foreground">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6">
         <PageHeader
           eyebrow={`IELTS official module · ${skill}`}
           title={config.title}
@@ -158,149 +162,130 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
             { label: "Attempts", value: loading ? "…" : summary?.attemptsCount ?? 0 },
           ]}
         >
-          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
-            <span className="mr-1 font-mono text-[11px] uppercase text-muted-foreground">Evaluated on:</span>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="mr-1 text-xs text-muted-foreground">Evaluated on</span>
             {config.criteria.map((c) => (
-              <span key={c} className="rounded-full border border-border bg-surface-subtle px-3 py-1 font-mono text-xs text-muted-foreground">
+              <Badge key={c} variant="secondary" className="font-normal">
                 {c}
-              </span>
+              </Badge>
             ))}
           </div>
           {config.note && (
-            <div className="mt-3 flex items-start gap-2.5 border-l border-border pl-4 text-xs leading-relaxed text-foreground">
-              <Sparkles className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <p className="flex items-start gap-2 text-sm text-muted-foreground">
+              <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden />
               <span>{config.note}</span>
-            </div>
+            </p>
           )}
         </PageHeader>
 
-        {/* Loading Skeleton */}
         {loading && (
-          <div className="space-y-4" role="status" aria-live="polite">
-            <div className="h-28 rounded-none border border-border bg-surface-subtle animate-pulse" />
-            <div className="h-28 rounded-none border border-border bg-surface-subtle animate-pulse" />
+          <div className="flex flex-col gap-3" role="status" aria-live="polite">
+            <Skeleton className="h-28 w-full" />
+            <Skeleton className="h-28 w-full" />
             <span className="sr-only">Loading practice tests…</span>
           </div>
         )}
 
-        {/* Error State */}
         {!loading && error && (
-          <div className="rounded-none border border-red-500/20 bg-red-500/10 p-6 text-center space-y-4">
-            <AlertCircle className="size-8 text-red-700 mx-auto" aria-hidden />
-            <p className="text-sm text-red-700">{error}</p>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={retryFetch}
-              className="border-border bg-card text-foreground hover:bg-muted"
-            >
-              Retry Loading Tests
+          <Alert variant="destructive">
+            <AlertCircle />
+            <AlertTitle>Could not load practice tests</AlertTitle>
+            <AlertDescription>{error}</AlertDescription>
+            <Button variant="outline" size="sm" className="mt-2 w-fit" onClick={retryFetch}>
+              Retry
             </Button>
-          </div>
+          </Alert>
         )}
 
-        {/* Empty State */}
         {!loading && !error && tests && tests.length === 0 && (
-          <div className="rounded-none border border-border bg-surface-subtle p-8 text-center space-y-3">
-            <ShieldCheck className="size-8 text-muted-foreground mx-auto" />
-            <h2 className="text-base font-semibold text-foreground">No Practice Sets Available</h2>
-            <p className="text-xs text-muted-foreground">
-              New {config.title.toLowerCase()} materials are being synchronized. Please check back shortly.
-            </p>
-          </div>
+          <Empty className="border border-dashed">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <ShieldCheck aria-hidden />
+              </EmptyMedia>
+              <EmptyTitle>No practice sets available</EmptyTitle>
+              <EmptyDescription>
+                New {config.title.toLowerCase()} materials are being synchronized. Please check back shortly.
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
         )}
 
-        {/* Test Sets List */}
         {!loading && !error && tests && tests.length > 0 && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
+          <section className="flex flex-col gap-4">
+            <div className="flex items-end justify-between gap-3">
               <div>
-                <h2 className="text-lg font-semibold text-foreground">Available Practice Sets</h2>
-                <p className="text-xs text-muted-foreground">Timed IELTS exam sets with full multi-agent diagnostic</p>
+                <h2 className="text-base font-medium text-foreground">Available practice sets</h2>
+                <p className="text-sm text-muted-foreground">Timed IELTS exam sets with full diagnostic feedback.</p>
               </div>
-              <span className="text-xs font-mono text-muted-foreground">{tests.length} SETS AVAILABLE</span>
+              <span className="text-xs text-muted-foreground">{tests.length} available</span>
             </div>
 
-            <div className="space-y-3">
+            <div className="flex flex-col gap-3">
               {tests.map((test) => (
-                <div
-                  key={test.id}
-                  className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-hidden rounded-none border border-border bg-card p-5 backdrop-blur-xl transition-all hover:border-primary/40 hover:bg-surface-subtle hover:shadow-lg hover:shadow-cyan-500/5"
-                >
-                  <div className="space-y-1.5 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-[10px] font-mono text-muted-foreground">
-                        {test.moduleType}
-                      </span>
-                      <span className="text-xs font-mono text-muted-foreground">·</span>
-                      <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">
-                        <Clock className="size-3" /> {test.timeLimitMinutes} min
-                      </span>
-                      <span className="text-xs font-mono text-muted-foreground">·</span>
-                      <span className="text-xs font-mono text-muted-foreground">
-                        {test.questionCount} {test.questionCount === 1 ? "question" : "questions"}
-                      </span>
+                <Card key={test.id} className="transition-colors hover:border-foreground/20">
+                  <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0 space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="outline" className="font-normal">{test.moduleType}</Badge>
+                        <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                          <Clock className="size-3.5" aria-hidden /> {test.timeLimitMinutes} min
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          {test.questionCount} {test.questionCount === 1 ? "question" : "questions"}
+                        </span>
+                      </div>
+                      <p className="text-sm font-medium text-foreground">{test.title}</p>
                     </div>
-
-                    <h3 className="text-base font-medium text-foreground group-hover:text-muted-foreground transition-colors truncate">
-                      {test.title}
-                    </h3>
-                  </div>
-
-                  <Link
-                    href={`/test/${test.id}/take`}
-                    className="shrink-0 inline-flex items-center justify-center gap-2 rounded-none bg-white px-5 py-2.5 text-xs font-medium text-black hover:bg-neutral-200 shadow-md transition-all active:scale-95 self-start sm:self-auto"
-                  >
-                    <span>{config.cta}</span>
-                    <ArrowRight className="size-3.5" />
-                  </Link>
-                </div>
+                    <ButtonLink href={`/test/${test.id}/take`} className="shrink-0 self-start sm:self-auto">
+                      {config.cta}
+                      <ArrowRight data-icon="inline-end" />
+                    </ButtonLink>
+                  </CardContent>
+                </Card>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        {/* Recent Attempts History */}
         {!loading && summary && summary.attempts.length > 0 && (
-          <div className="rounded-none border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-base font-semibold text-foreground">Recent {config.title} History</h2>
-                <p className="text-xs text-muted-foreground">Review candidate diagnostic records and scorecards</p>
-              </div>
-              <span className="text-xs font-mono text-muted-foreground">LATEST {summary.attempts.length} ATTEMPTS</span>
-            </div>
-
-            <div className="space-y-2.5">
-              {summary.attempts.slice(0, 6).map((attempt) => (
-                <Link
-                  key={attempt.id}
-                  href={`/results/${attempt.id}`}
-                  className="flex items-center justify-between gap-3 rounded-none border border-border bg-surface-subtle p-4 transition-all hover:border-white/25 hover:bg-surface-subtle"
-                >
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="text-sm font-medium text-foreground truncate">{attempt.title}</p>
-                    {attempt.submittedAt && (
-                      <p className="text-xs text-muted-foreground">
-                        Submitted {new Date(attempt.submittedAt).toLocaleDateString(undefined, {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        })}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="rounded-none border border-border bg-card px-2.5 py-1 font-mono text-sm font-semibold text-foreground tabular-nums">
-                      {attempt.bandScore != null ? `Band ${attempt.bandScore.toFixed(1)}` : "In Evaluation"}
-                    </span>
-                    <ChevronRight className="size-4 text-muted-foreground" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
+          <Card>
+            <CardHeader className="border-b">
+              <CardTitle className="text-base font-medium text-foreground">Recent {config.title.toLowerCase()} history</CardTitle>
+              <CardDescription>Review your diagnostic records and scorecards.</CardDescription>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <ul className="flex flex-col">
+                {summary.attempts.slice(0, 6).map((attempt, index) => (
+                  <li key={attempt.id} className={index > 0 ? "border-t border-border" : ""}>
+                    <Link
+                      href={`/results/${attempt.id}`}
+                      className="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-muted/60"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-foreground">{attempt.title}</p>
+                        {attempt.submittedAt && (
+                          <p className="mt-0.5 text-xs text-muted-foreground">
+                            Submitted {new Date(attempt.submittedAt).toLocaleDateString(undefined, {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            })}
+                          </p>
+                        )}
+                      </div>
+                      <div className="flex shrink-0 items-center gap-3">
+                        <Badge variant="outline">
+                          {attempt.bandScore != null ? `Band ${attempt.bandScore.toFixed(1)}` : "In evaluation"}
+                        </Badge>
+                        <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
         )}
       </div>
     </div>
