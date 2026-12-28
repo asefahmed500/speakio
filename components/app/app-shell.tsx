@@ -72,12 +72,12 @@ function NavSection({ label, items }: { label: string; items: NavItem[] }) {
   const pathname = usePathname()
   const { setOpenMobile } = useSidebar()
   return (
-    <SidebarGroup className="p-2">
-      <SidebarGroupLabel className="px-3 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+    <SidebarGroup className="px-2 py-1.5">
+      <SidebarGroupLabel className="px-2 text-[11px] font-medium tracking-wide text-muted-foreground">
         {label}
       </SidebarGroupLabel>
       <SidebarGroupContent>
-        <SidebarMenu className="gap-0.5">
+        <SidebarMenu className="gap-1">
           {items.map((item) => {
             const Icon = item.icon
             const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
@@ -93,13 +93,13 @@ function NavSection({ label, items }: { label: string; items: NavItem[] }) {
                   }
                   isActive={isActive}
                   tooltip={item.name}
-                  className="h-9 rounded-none border border-transparent px-3 text-xs data-active:border-border data-active:bg-surface-subtle"
+                  className="h-9 rounded-lg px-3 text-[13px] text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-muted data-active:text-foreground"
                 >
-                  <Icon className="text-muted-foreground data-[active=true]:text-foreground" />
-                  <span className="text-foreground/80">{item.name}</span>
+                  <Icon />
+                  <span>{item.name}</span>
                 </SidebarMenuButton>
                 {item.badge && (
-                  <SidebarMenuBadge className="rounded-none border border-border bg-surface-subtle px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                  <SidebarMenuBadge className="rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] text-muted-foreground">
                     {item.badge}
                   </SidebarMenuBadge>
                 )}
@@ -120,7 +120,7 @@ function CollapsedRailReveal() {
       type="button"
       onClick={() => setOpen(true)}
       aria-label="Open navigation sidebar"
-      className="fixed top-4 left-4 z-30 inline-flex size-9 cursor-pointer items-center justify-center rounded-none border border-border bg-card text-muted-foreground shadow-xs"
+      className="fixed top-4 left-4 z-30 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-background text-muted-foreground shadow-sm hover:bg-muted hover:text-foreground"
     >
       <PanelRight className="size-4" />
     </button>
@@ -187,28 +187,27 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
           )}
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-border bg-card p-3">
-          <div className="flex items-center justify-between gap-2 border border-border bg-surface-subtle p-3">
+        <SidebarFooter className="border-t border-border p-3">
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/30 p-3">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="truncate text-xs">{user.name}</span>
-                <span className="border border-border bg-card px-1.5 py-0.5 text-[9px] uppercase text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <span className="truncate text-sm text-foreground">{user.name}</span>
+                <span className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
                   {user.role}
                 </span>
               </div>
-              <span className="truncate text-[11px] text-muted-foreground">
-                Target: <span className="font-medium">Band {(user.targetBand ?? 7.0).toFixed(1)}</span>
-              </span>
+              <p className="truncate text-xs text-muted-foreground">
+                Target band {(user.targetBand ?? 7.0).toFixed(1)}
+              </p>
             </div>
             <Button
-              variant="outline"
-              size="sm"
+              variant="ghost"
+              size="icon-sm"
               onClick={() => setShowLogoutModal(true)}
               aria-label="Sign out"
-              className="shrink-0 cursor-pointer gap-1.5 text-muted-foreground hover:text-destructive"
+              className="shrink-0 text-muted-foreground hover:text-destructive"
             >
-              <LogOut className="h-3.5 w-3.5" />
-              Sign out
+              <LogOut className="size-4" />
             </Button>
           </div>
         </SidebarFooter>

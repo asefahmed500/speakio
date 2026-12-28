@@ -176,15 +176,6 @@ export default function DashboardPage() {
   return (
     <div className="flex-1 bg-background text-foreground min-h-0">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-6">
-        {/* Compact page title; the hero card below carries greeting + actions */}
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h1 className="text-base tracking-tight text-foreground">Candidate Dashboard</h1>
-          <p className="text-xs text-muted-foreground">
-            Welcome back, {firstName} · Target Band {targetBand.toFixed(1)}
-            {stats?.examDate ? ` · Exam ${formatDate(stats.examDate)}` : ""}
-          </p>
-        </div>
-
         <MascotHero
           headingLevel={2}
           scenario="study"
@@ -230,13 +221,35 @@ export default function DashboardPage() {
           </Alert>
         )}
 
+        {/* At-a-glance summary */}
+        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[
+            { label: "Overall band", value: overallBand > 0 ? overallBand.toFixed(1) : "—", hint: `Target ${targetBand.toFixed(1)}` },
+            { label: "Tests completed", value: String(completed), hint: `${stats?.totals.attempts ?? 0} total attempts` },
+            { label: "Next focus", value: focusLabel, hint: weakest ? "Based on your lowest skill" : "Recommended starting point" },
+            { label: "Exam date", value: stats?.examDate ? formatDate(stats.examDate) : "Not set", hint: stats?.examDate ? "Scheduled" : "Add it in your profile" },
+          ].map((item) => (
+            <Card key={item.label} size="sm">
+              <CardContent className="flex flex-col gap-1.5 pt-0">
+                <p className="text-xs text-muted-foreground">{item.label}</p>
+                {loading && !stats ? (
+                  <Skeleton className="h-7 w-16" />
+                ) : (
+                  <p className="text-2xl tracking-tight text-foreground">{item.value}</p>
+                )}
+                <p className="text-xs text-muted-foreground">{item.hint}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </section>
+
         {/* Practice modules */}
-        <section className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Practice Modules
-            </h2>
-            <span className="text-[11px] text-muted-foreground">All four IELTS skills</span>
+        <section className="flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-medium text-foreground">Practice modules</h2>
+              <p className="text-sm text-muted-foreground">All four IELTS skills, in one place.</p>
+            </div>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {SKILLS.map((skill) => {
@@ -245,10 +258,10 @@ export default function DashboardPage() {
               const progress = score != null && score > 0 ? Math.min(100, (score / 9) * 100) : 0
               return (
                 <Link key={skill.key} href={skill.href} className="group block focus-visible:outline-none">
-                  <Card className="h-full transition-colors group-hover:border-foreground/25 group-focus-visible:ring-2 group-focus-visible:ring-ring/40">
+                  <Card className="h-full transition-colors group-hover:border-foreground/20 group-focus-visible:ring-2 group-focus-visible:ring-ring/40">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2.5 text-sm font-semibold">
-                        <span className="flex size-8 items-center justify-center border border-border bg-surface-subtle text-muted-foreground transition-colors group-hover:text-foreground">
+                      <CardTitle className="flex items-center gap-2.5 text-sm font-medium">
+                        <span className="flex size-9 items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground transition-colors group-hover:bg-muted group-hover:text-foreground">
                           <Icon className="size-4" aria-hidden />
                         </span>
                         {skill.label}
@@ -277,11 +290,11 @@ export default function DashboardPage() {
         {/* Recent attempts */}
         <Card>
           <CardHeader className="border-b">
-            <CardTitle className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Recent Attempts
+            <CardTitle className="text-base font-medium text-foreground">
+              Recent attempts
             </CardTitle>
-            <CardDescription className="text-[11px]">
-              Your latest submissions and their band outcomes
+            <CardDescription>
+              Your latest submissions and their band outcomes.
             </CardDescription>
             <CardAction>
               <ButtonLink variant="ghost" size="sm" href="/results">
@@ -322,7 +335,7 @@ export default function DashboardPage() {
                   <li key={attempt.id}>
                     <Link
                       href={`/results/${attempt.id}`}
-                      className="flex items-center justify-between gap-3 py-3 transition-colors hover:bg-muted/60"
+                      className="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-muted/60"
                     >
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-foreground">{attempt.title}</p>
