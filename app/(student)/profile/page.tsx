@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { AlertCircle, CheckCircle2, KeyRound, Loader2, UserCog } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { MascotHero } from "@/components/app/mascot"
+import { PageHeader } from "@/components/app/page-header"
 import { Input } from "@/components/ui/input"
 import { useSessionUser } from "@/components/user-session-provider"
 import { apiFetch } from "@/lib/api-client"
@@ -135,8 +135,7 @@ export default function ProfilePage() {
       </div>
 
       <div className="w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-        <MascotHero
-          scenario="profile"
+        <PageHeader
           eyebrow="Candidate credentials"
           title="Profile & Security"
           description={

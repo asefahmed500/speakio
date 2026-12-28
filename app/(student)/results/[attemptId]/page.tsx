@@ -14,7 +14,7 @@ import {
   Bot,
 } from "lucide-react"
 import { Button, ButtonLink } from "@/components/ui/button"
-import { MascotHero } from "@/components/app/mascot"
+import { PageHeader } from "@/components/app/page-header"
 import { apiFetch } from "@/lib/api-client"
 
 interface AttemptResult {
@@ -328,8 +328,7 @@ export default function ResultPage() {
         {result.status === "COMPLETED" && score && (
           <div className="space-y-6">
             {/* TRF hero: score summary on the left, results mascot on the right */}
-            <MascotHero
-              scenario="results"
+            <PageHeader
               eyebrow="Official IELTS diagnostic TRF"
               title={result.testSet.title}
               description={
@@ -381,7 +380,7 @@ export default function ResultPage() {
                   </span>
                 )}
               </div>
-            </MascotHero>
+            </PageHeader>
 
             {/* Criteria Breakdown Grid */}
             {/* Writing Criteria */}

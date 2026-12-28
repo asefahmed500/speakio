@@ -15,7 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { MascotHero, type MascotScenario } from "@/components/app/mascot"
+import { PageHeader } from "@/components/app/page-header"
 import { apiFetch } from "@/lib/api-client"
 
 interface TestSetSummary {
@@ -97,13 +97,6 @@ const SKILL_CONFIG: Record<
   },
 }
 
-const SCENARIO: Record<SkillKey, MascotScenario> = {
-  LISTENING: "listening",
-  READING: "reading",
-  WRITING: "writing",
-  SPEAKING: "speaking",
-}
-
 export function SkillTestsPage({ skill }: { skill: SkillKey }) {
   const config = SKILL_CONFIG[skill]
 
@@ -153,8 +146,7 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
     <div className="relative min-h-0 bg-background text-foreground">
       <div className="w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
         {/* Skill hero: module copy + stats on the left, the skill's mascot on the right */}
-        <MascotHero
-          scenario={SCENARIO[skill]}
+        <PageHeader
           eyebrow={`IELTS official module · ${skill}`}
           title={config.title}
           description={config.description}
@@ -180,7 +172,7 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
               <span>{config.note}</span>
             </div>
           )}
-        </MascotHero>
+        </PageHeader>
 
         {/* Loading Skeleton */}
         {loading && (

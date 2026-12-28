@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { MascotHero } from "@/components/app/mascot"
+import { PageHeader } from "@/components/app/page-header"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { ConfirmationModal } from "@/components/ui/confirmation-modal"
@@ -203,8 +203,7 @@ export default function VocabularyPage() {
   return (
     <div className="flex-1 bg-background text-foreground min-h-0">
       <div className="w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
-        <MascotHero
-          scenario="vocabulary"
+        <PageHeader
           eyebrow="Word bank"
           title="Vocabulary"
           description="Your band 7+ word bank. Save words with meaning, topic and example, then revise them any time."

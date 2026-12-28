@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
 import { AlertCircle, ArrowRight, Loader2 } from "lucide-react"
 import { Button, ButtonLink } from "@/components/ui/button"
-import { MascotHero } from "@/components/app/mascot"
+import { PageHeader } from "@/components/app/page-header"
 import { apiFetch } from "@/lib/api-client"
 
 interface AttemptRow {
@@ -82,8 +82,7 @@ export default function ResultsIndexPage() {
   return (
     <div className="flex-1 bg-background text-foreground min-h-0">
       <div className="relative w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-        <MascotHero
-          scenario="results"
+        <PageHeader
           eyebrow="Official IELTS record vault"
           title="My Examination Records"
           description="Every simulated test attempt across all 4 skills with AI diagnostic band scores and TRF breakdowns."

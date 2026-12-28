@@ -14,7 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react"
 import { Button, ButtonLink } from "@/components/ui/button"
-import { MascotHero } from "@/components/app/mascot"
+import { PageHeader } from "@/components/app/page-header"
 import { ConfirmationModal } from "@/components/ui/confirmation-modal"
 import { apiFetch, apiFetchBlob } from "@/lib/api-client"
 
@@ -186,8 +186,7 @@ export default function CertificatesPage() {
   return (
     <div className="flex-1 bg-surface-subtle">
       <div className="w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
-        <MascotHero
-          scenario="certificate"
+        <PageHeader
           eyebrow="Record of achievement"
           title="Certificates"
           description="Complete all four skills to issue a verifiable certificate of participation."

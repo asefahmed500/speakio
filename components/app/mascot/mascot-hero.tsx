@@ -2,22 +2,15 @@ import * as React from "react"
 import { Sparkles } from "lucide-react"
 
 import { MascotCanvas, type MascotScenario } from "./mascot-canvas"
+import type { StatItem } from "@/components/app/page-header"
 import { cn } from "@/lib/utils"
-
-export type MascotStat = {
-  label: string
-  value: React.ReactNode
-  hint?: React.ReactNode
-  /** Smaller figure for words ("Listening") instead of numbers ("7.5"). */
-  text?: boolean
-}
 
 type MascotHeroProps = {
   scenario: MascotScenario
   title: React.ReactNode
   eyebrow?: React.ReactNode
   description?: React.ReactNode
-  stats?: MascotStat[]
+  stats?: StatItem[]
   actions?: React.ReactNode
   /** Anything extra that belongs to the hero (pills, notes, chips). */
   children?: React.ReactNode
@@ -26,9 +19,9 @@ type MascotHeroProps = {
 }
 
 /**
- * The shared page hero: copy, numbers and the primary action on the left, the
- * animated 3D mascot on the right, inside one card. Every student page uses it
- * with the scenario that matches what the student is doing there.
+ * Dashboard hero: copy, numbers and the primary action on the left, the small
+ * animated 3D mascot on the right, inside one card. Every other page uses the
+ * plain `PageHeader`; the mascot is intentionally dashboard-only.
  */
 export function MascotHero({
   scenario,

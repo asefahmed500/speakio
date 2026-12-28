@@ -17,7 +17,7 @@ import {
   Target,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { MascotHero } from "@/components/app/mascot"
+import { PageHeader } from "@/components/app/page-header"
 import { Input } from "@/components/ui/input"
 import { useSessionUser } from "@/components/user-session-provider"
 import { apiFetch } from "@/lib/api-client"
@@ -237,8 +237,7 @@ export default function StudyPlanPage() {
     <div className="relative min-h-0 bg-background text-foreground">
       <div className="w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
         {/* Header hero: plan summary on the left, planning mascot on the right */}
-        <MascotHero
-          scenario="planning"
+        <PageHeader
           eyebrow="AI study planner"
           title="Personalized IELTS Study Plan"
           description={`Tailored specifically to your Target Band ${(user.targetBand ?? 7.0).toFixed(1)}, exam deadline, and priority skill focus.`}

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useCallback, useEffect, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import {
   AlertCircle,
@@ -39,6 +39,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useSessionUser } from "@/components/user-session-provider"
 import { apiFetch } from "@/lib/api-client"
 import { MascotHero } from "@/components/app/mascot"
+import { TypingText } from "@/components/app/typing-text"
 
 interface DashboardStats {
   overallBand: number
@@ -153,6 +154,24 @@ export default function DashboardPage() {
   const nextSkill = weakest === "listening" || weakest === "reading" || weakest === "writing" || weakest === "speaking" ? weakest : "listening"
   const focusLabel = nextSkill.charAt(0).toUpperCase() + nextSkill.slice(1)
   const nextLabel = weakest ? `Practice ${focusLabel}` : "Start with Listening"
+  const completed = stats?.totals.completed ?? 0
+
+  // Typewriter caption in the hero: what to do next, in the student's own numbers.
+  const tips = useMemo(() => {
+    const band = targetBand.toFixed(1)
+    if (completed === 0) {
+      return [
+        "One clear step at a time — start with a short Listening set.",
+        `Your AI examiner is ready whenever you are, ${firstName}.`,
+        `Twenty focused minutes a day takes you to Band ${band}.`,
+      ]
+    }
+    return [
+      `${progress}% of the way to Band ${band} — keep going.`,
+      `Next focus: ${focusLabel}. It is your fastest route up.`,
+      "Review your last result before the next attempt.",
+    ]
+  }, [completed, firstName, targetBand, progress, focusLabel])
 
   return (
     <div className="flex-1 bg-background text-foreground min-h-0">
@@ -171,11 +190,11 @@ export default function DashboardPage() {
           scenario="study"
           eyebrow="IELTS preparation"
           title={<>Hi {firstName}, let&apos;s get you ready.</>}
-          description="One clear step at a time. Practice, improve, and reach your target band."
+          description={<TypingText phrases={tips} />}
           stats={[
             { label: "Current band", value: overallBand > 0 ? overallBand.toFixed(1) : "—" },
             { label: "Target band", value: targetBand.toFixed(1), hint: `${progress}% of the way there` },
-            { label: "Completed tests", value: stats?.totals.completed ?? 0 },
+            { label: "Completed tests", value: completed },
             { label: "Next focus", value: focusLabel, text: true },
           ]}
           actions={
