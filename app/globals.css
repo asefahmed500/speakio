@@ -159,7 +159,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Motion layer — restrained, deliberate.                              */
+/* Motion layer — restrained, deliberate.
 /* ------------------------------------------------------------------ */
 @keyframes app-fade-in {
     from { opacity: 0; }
@@ -209,4 +209,186 @@ button:active:not(:disabled), [role="button"]:active:not([aria-disabled="true"])
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mascot hero: one card, copy on the left, 3D mascot on the right.   */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .mascot-card {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+    border: 1px solid var(--border);
+    background: var(--card, #fff);
+    color: var(--foreground);
+  }
+  .mascot-card__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    align-items: center;
+  }
+  .mascot-card__body {
+    min-width: 0;
+    padding: 2.25rem 1.5rem 2.25rem 2.5rem;
+  }
+  .mascot-card__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .mascot-card__title {
+    margin-top: 0.875rem;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  .mascot-card__desc {
+    margin-top: 0.75rem;
+    max-width: 32rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+  .mascot-card__stats {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: 1rem 1.75rem;
+  }
+  .mascot-card__stat {
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+  }
+  .mascot-card__stat dt {
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .mascot-card__stat dd {
+    margin-top: 0.375rem;
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+  .mascot-card__stat dd.mascot-card__stat-text {
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+  .mascot-card__hint {
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .mascot-card__actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .mascot-card__extra {
+    margin-top: 1.25rem;
+  }
+  .mascot-card__visual {
+    min-width: 0;
+    padding: 0.75rem 1rem 0.75rem 0;
+  }
+
+  /* The stage keeps a fixed shape so the canvas never shifts the layout. */
+  .mascot-stage {
+    position: relative;
+    display: grid;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 540px;
+    min-height: 260px;
+    background: radial-gradient(110% 85% at 50% 15%, #ffffff 0%, #fdfbf4 55%, #f6efdc 100%);
+  }
+  .mascot-stage::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.35), transparent);
+    pointer-events: none;
+  }
+  .mascot-stage canvas {
+    display: block;
+    animation: mascot-fade 480ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .mascot-stage__loading {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 50% at 50% 55%, rgba(212, 175, 55, 0.1), transparent 70%);
+  }
+
+  /* Content arrives in a short cascade; never blocks interaction. */
+  .mascot-card__body > * {
+    animation: mascot-rise 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .mascot-card__body > *:nth-child(2) { animation-delay: 40ms; }
+  .mascot-card__body > *:nth-child(3) { animation-delay: 80ms; }
+  .mascot-card__body > *:nth-child(4) { animation-delay: 120ms; }
+  .mascot-card__body > *:nth-child(5) { animation-delay: 160ms; }
+  .mascot-card__body > *:nth-child(6) { animation-delay: 200ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mascot-stage canvas,
+    .mascot-card__body > * {
+      animation: none;
+    }
+  }
+  /* The card responds to its own width (sidebar open/closed), not the viewport. */
+  @container (max-width: 899px) {
+    .mascot-card__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    }
+    .mascot-card__body {
+      padding: 1.5rem;
+    }
+    .mascot-card__visual {
+      padding: 0.5rem 0.75rem 0.5rem 0;
+    }
+    .mascot-stage {
+      aspect-ratio: 4 / 5;
+      max-height: 400px;
+      min-height: 220px;
+    }
+  }
+  @container (max-width: 599px) {
+    .mascot-card__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mascot-card__body {
+      padding: 1.25rem 1.25rem 0.5rem;
+    }
+    .mascot-card__visual {
+      padding: 0 0.5rem 0.5rem;
+    }
+    .mascot-stage {
+      aspect-ratio: 16 / 11;
+      max-height: 300px;
+      min-height: 200px;
+    }
+  }
+}
+
+@keyframes mascot-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mascot-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }

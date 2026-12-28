@@ -15,6 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { MascotHero, type MascotScenario } from "@/components/app/mascot"
 import { apiFetch } from "@/lib/api-client"
 
 interface TestSetSummary {
@@ -96,9 +97,15 @@ const SKILL_CONFIG: Record<
   },
 }
 
+const SCENARIO: Record<SkillKey, MascotScenario> = {
+  LISTENING: "listening",
+  READING: "reading",
+  WRITING: "writing",
+  SPEAKING: "speaking",
+}
+
 export function SkillTestsPage({ skill }: { skill: SkillKey }) {
   const config = SKILL_CONFIG[skill]
-  const Icon = config.icon
 
   const [tests, setTests] = useState<TestSetSummary[] | null>(null)
   const [summary, setSummary] = useState<SkillSummary | null>(null)
@@ -144,79 +151,36 @@ export function SkillTestsPage({ skill }: { skill: SkillKey }) {
 
   return (
     <div className="relative min-h-0 bg-background text-foreground">
-      {/* Ambient Lighting Orbs */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-primary/5 blur-[130px]" />
-        <div className="absolute top-1/3 -right-32 h-[480px] w-[480px] rounded-full bg-primary/5 blur-[150px]" />
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
-            backgroundSize: "64px 64px",
-          }}
-        />
-      </div>
-
-      <div className="w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-        {/* Skill Hero Card */}
-        <div className="relative overflow-hidden rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-2xl shadow-2xl space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="flex items-start gap-4">
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-none border border-border bg-muted text-foreground">
-                <Icon className="size-7" />
-              </div>
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-subtle px-3 py-0.5 text-[10px] font-mono tracking-widest text-muted-foreground uppercase">
-                  <span>IELTS OFFICIAL MODULE</span>
-                  <span className="text-muted-foreground">·</span>
-                  <span>{skill}</span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-                  {config.title}
-                </h1>
-                <p className="text-xs sm:text-sm text-muted-foreground max-w-xl leading-relaxed">
-                  {config.description}
-                </p>
-              </div>
-            </div>
-
-            {/* Quick KPI stats */}
-            <div className="flex items-center gap-3">
-              <div className="rounded-none border border-border bg-surface-subtle p-4 text-center min-w-[100px]">
-                <p className="text-[10px] font-mono uppercase text-muted-foreground">LATEST BAND</p>
-                <p className="text-2xl font-bold font-mono text-foreground mt-1 tabular-nums">
-                  {loading ? "…" : summary?.latestBand != null ? summary.latestBand.toFixed(1) : "—"}
-                </p>
-              </div>
-              <div className="rounded-none border border-border bg-surface-subtle p-4 text-center min-w-[100px]">
-                <p className="text-[10px] font-mono uppercase text-muted-foreground">ATTEMPTS</p>
-                <p className="text-2xl font-bold font-mono text-foreground mt-1 tabular-nums">
-                  {loading ? "…" : summary?.attemptsCount ?? 0}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Criteria Pills */}
-          <div className="border-t border-border pt-4 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-mono text-muted-foreground uppercase mr-1">Evaluated on:</span>
-            {config.criteria.map((c, i) => (
-              <span
-                key={i}
-                className="rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs text-muted-foreground font-mono"
-              >
+      <div className="w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+        {/* Skill hero: module copy + stats on the left, the skill's mascot on the right */}
+        <MascotHero
+          scenario={SCENARIO[skill]}
+          eyebrow={`IELTS official module · ${skill}`}
+          title={config.title}
+          description={config.description}
+          stats={[
+            {
+              label: "Latest band",
+              value: loading ? "…" : summary?.latestBand != null ? summary.latestBand.toFixed(1) : "—",
+            },
+            { label: "Attempts", value: loading ? "…" : summary?.attemptsCount ?? 0 },
+          ]}
+        >
+          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
+            <span className="mr-1 font-mono text-[11px] uppercase text-muted-foreground">Evaluated on:</span>
+            {config.criteria.map((c) => (
+              <span key={c} className="rounded-full border border-border bg-surface-subtle px-3 py-1 font-mono text-xs text-muted-foreground">
                 {c}
               </span>
             ))}
           </div>
-
           {config.note && (
-            <div className="rounded-none border border-border bg-muted px-4 py-3 text-xs text-foreground flex items-center gap-2.5">
-              <Sparkles className="size-4 shrink-0 text-muted-foreground" />
+            <div className="mt-3 flex items-start gap-2.5 border-l border-border pl-4 text-xs leading-relaxed text-foreground">
+              <Sparkles className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
               <span>{config.note}</span>
             </div>
           )}
-        </div>
+        </MascotHero>
 
         {/* Loading Skeleton */}
         {loading && (

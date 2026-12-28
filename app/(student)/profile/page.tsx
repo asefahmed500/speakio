@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
-import { AlertCircle, CheckCircle2, KeyRound, Loader2, UserCog, ShieldCheck } from "lucide-react"
+import { AlertCircle, CheckCircle2, KeyRound, Loader2, UserCog } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { MascotHero } from "@/components/app/mascot"
 import { Input } from "@/components/ui/input"
 import { useSessionUser } from "@/components/user-session-provider"
 import { apiFetch } from "@/lib/api-client"
@@ -134,18 +135,24 @@ export default function ProfilePage() {
       </div>
 
       <div className="w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-subtle px-3 py-1 text-[11px] font-mono tracking-widest text-muted-foreground uppercase">
-            <ShieldCheck className="size-3.5 text-muted-foreground" />
-            <span>Candidate Credentials</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-2">
-            Profile &amp; Security
-          </h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            {user.email} · Role: <span className="font-mono text-muted-foreground">{user.role}</span>
-          </p>
-        </div>
+        <MascotHero
+          scenario="profile"
+          eyebrow="Candidate credentials"
+          title="Profile & Security"
+          description={
+            <>
+              {user.email} · Role: <span className="font-mono text-muted-foreground">{user.role}</span>
+            </>
+          }
+          stats={[
+            { label: "Target band", value: (user.targetBand ?? 7).toFixed(1) },
+            {
+              label: "Focus skill",
+              value: user.weakestSkill ? user.weakestSkill.charAt(0) + user.weakestSkill.slice(1).toLowerCase() : "Not set",
+              text: true,
+            },
+          ]}
+        />
 
         <section className="rounded-none border border-border bg-surface-subtle p-6 backdrop-blur-xl space-y-4">
           <div className="flex items-center gap-2 border-b border-border pb-3">

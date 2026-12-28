@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { MascotHero } from "@/components/app/mascot"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { ConfirmationModal } from "@/components/ui/confirmation-modal"
@@ -200,24 +201,23 @@ export default function VocabularyPage() {
   }, [addOpen])
 
   return (
-    <div className="flex-1 bg-background text-foreground min-h-0 relative overflow-hidden">
-      {/* Background ambient glow */}
-      <div className="pointer-events-none absolute -top-40 left-1/3 h-96 w-96 rounded-full bg-muted blur-[130px]" />
-      <div className="pointer-events-none absolute top-1/2 -right-20 h-96 w-96 rounded-full bg-primary/5 blur-[140px]" />
+    <div className="flex-1 bg-background text-foreground min-h-0">
       <div className="w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Vocabulary</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              {items != null
-                ? `${items.length} saved ${items.length === 1 ? "word" : "words"}`
-                : "Your band 7+ word bank"}
-            </p>
-          </div>
-          <Button onClick={() => setAddOpen(true)} className="cursor-pointer self-start sm:self-auto">
-            <Plus className="mr-2 h-4 w-4" aria-hidden /> Add word
-          </Button>
-        </div>
+        <MascotHero
+          scenario="vocabulary"
+          eyebrow="Word bank"
+          title="Vocabulary"
+          description="Your band 7+ word bank. Save words with meaning, topic and example, then revise them any time."
+          stats={[
+            { label: "Saved words", value: items != null ? items.length : loading ? "…" : 0 },
+            { label: "Topics", value: items != null ? new Set(items.map((item) => item.topic)).size : "…" },
+          ]}
+          actions={
+            <Button onClick={() => setAddOpen(true)}>
+              <Plus className="mr-2 h-4 w-4" aria-hidden /> Add word
+            </Button>
+          }
+        />
 
         {error && (
           <div role="alert" className="rounded-none border border-destructive/30 bg-destructive/10 text-destructive text-xs px-3 py-2.5 flex items-center justify-between gap-3">

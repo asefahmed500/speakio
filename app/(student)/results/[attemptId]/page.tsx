@@ -11,10 +11,10 @@ import {
   ArrowLeft,
   FileText,
   ArrowRight,
-  ShieldCheck,
   Bot,
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button, ButtonLink } from "@/components/ui/button"
+import { MascotHero } from "@/components/app/mascot"
 import { apiFetch } from "@/lib/api-client"
 
 interface AttemptResult {
@@ -327,73 +327,61 @@ export default function ResultPage() {
         {/* Completed Score Report Form */}
         {result.status === "COMPLETED" && score && (
           <div className="space-y-6">
-            {/* TRF Official Hero Card */}
-            <div className="relative overflow-hidden rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-2xl shadow-2xl space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-border">
-                <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-subtle px-3 py-1 text-[11px] font-mono tracking-widest text-muted-foreground uppercase">
-                    <ShieldCheck className="size-3.5 text-muted-foreground" />
-                    <span>Official IELTS Diagnostic TRF</span>
-                  </div>
-                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                    {result.testSet.title}
-                  </h1>
-                  <p className="text-xs text-muted-foreground">
-                    Module: <span className="text-foreground font-medium">{result.testSet.skill}</span> · Completed{" "}
-                    {result.submittedAt
-                      ? new Date(result.submittedAt).toLocaleString(undefined, {
-                          dateStyle: "medium",
-                          timeStyle: "short",
-                        })
-                      : "—"}
-                  </p>
-                </div>
-
-                {/* Overall Band Score Pill Badge */}
-                <div className="flex flex-col items-start sm:items-end">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">OVERALL</span>
-                    <span className="text-5xl font-extrabold tracking-tight font-mono text-foreground tabular-nums">
-                      {score.bandScore.toFixed(1)}
-                    </span>
-                  </div>
-                  <span className="text-xs font-mono text-muted-foreground mt-1">
-                    {getCefrLevel(score.bandScore)}
+            {/* TRF hero: score summary on the left, results mascot on the right */}
+            <MascotHero
+              scenario="results"
+              eyebrow="Official IELTS diagnostic TRF"
+              title={result.testSet.title}
+              description={
+                <>
+                  Module: <span className="text-foreground">{result.testSet.skill}</span> · Completed{" "}
+                  {result.submittedAt
+                    ? new Date(result.submittedAt).toLocaleString(undefined, {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })
+                    : "—"}
+                </>
+              }
+              stats={[
+                { label: "Overall band", value: score.bandScore.toFixed(1), hint: getCefrLevel(score.bandScore) },
+                ...(autoDetail?.correctCount != null && autoDetail.total != null
+                  ? [
+                      {
+                        label: "Items correct",
+                        value: `${autoDetail.correctCount} / ${autoDetail.total}`,
+                        hint: `${Math.round((autoDetail.correctCount / autoDetail.total) * 100)}%`,
+                      },
+                    ]
+                  : []),
+                {
+                  label: "Reviewed by",
+                  value: score.scoredBy === "ADMIN_OVERRIDE" ? "Senior instructor" : "Dual-pass AI review",
+                  text: true,
+                },
+              ]}
+              actions={
+                ["LISTENING", "READING", "WRITING", "SPEAKING"].includes(result.testSet.skill) ? (
+                  <ButtonLink href={`/skills/${result.testSet.skill.toLowerCase()}`}>
+                    Practice this skill again
+                    <ArrowRight data-icon="inline-end" />
+                  </ButtonLink>
+                ) : undefined
+              }
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                {score.scoredBy === "ADMIN_OVERRIDE" && (
+                  <span className="rounded-full border border-border bg-surface-subtle px-3 py-0.5 font-mono text-[11px] text-muted-foreground">
+                    VERIFIED BY SENIOR INSTRUCTOR
                   </span>
-                </div>
-              </div>
-
-              {/* Verified Badges and Meta */}
-              <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
-                <div className="flex flex-wrap items-center gap-2">
-                  {score.scoredBy === "ADMIN_OVERRIDE" && (
-                    <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-0.5 text-[11px] font-mono text-emerald-700">
-                      VERIFIED BY SENIOR INSTRUCTOR
-                    </span>
-                  )}
-                  {score.scoredBy === "AI_REVIEW_GLM" && (
-                    <span className="rounded-full border border-primary/40 bg-muted px-3 py-0.5 text-[11px] font-mono text-muted-foreground">
-                      DUAL-PASS LANGGRAPH AGENT REVIEW
-                    </span>
-                  )}
-                  {autoDetail?.correctCount != null && autoDetail.total != null && (
-                    <span className="rounded-full border border-border bg-surface-subtle px-3 py-0.5 text-[11px] font-mono text-muted-foreground">
-                      {autoDetail.correctCount} OF {autoDetail.total} ITEMS CORRECT ({Math.round((autoDetail.correctCount / autoDetail.total) * 100)}%)
-                    </span>
-                  )}
-                </div>
-
-                {["LISTENING", "READING", "WRITING", "SPEAKING"].includes(result.testSet.skill) && (
-                  <Link
-                    href={`/skills/${result.testSet.skill.toLowerCase()}`}
-                    className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-muted-foreground transition-colors"
-                  >
-                    <span>Practice this skill again</span>
-                    <ArrowRight className="size-3.5" />
-                  </Link>
+                )}
+                {score.scoredBy === "AI_REVIEW_GLM" && (
+                  <span className="rounded-full border border-border bg-surface-subtle px-3 py-0.5 font-mono text-[11px] text-muted-foreground">
+                    DUAL-PASS LANGGRAPH AGENT REVIEW
+                  </span>
                 )}
               </div>
-            </div>
+            </MascotHero>
 
             {/* Criteria Breakdown Grid */}
             {/* Writing Criteria */}

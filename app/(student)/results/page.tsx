@@ -3,7 +3,8 @@
 import React, { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
 import { AlertCircle, ArrowRight, Loader2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button, ButtonLink } from "@/components/ui/button"
+import { MascotHero } from "@/components/app/mascot"
 import { apiFetch } from "@/lib/api-client"
 
 interface AttemptRow {
@@ -79,31 +80,37 @@ export default function ResultsIndexPage() {
   }, [hasPending, fetchAttempts])
 
   return (
-    <div className="flex-1 bg-background text-foreground min-h-0 relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute -top-40 right-1/4 h-96 w-96 rounded-full bg-muted blur-[120px]" />
-      <div className="pointer-events-none absolute top-1/3 -left-20 h-96 w-96 rounded-full bg-black/5 blur-[140px]" />
-
-      <div className="relative w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-6">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-none border border-black/10 bg-[#fafafa] px-3 py-1 text-xs font-mono uppercase tracking-widest text-black/60 mb-3">
-              Official IELTS Record Vault
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              My Examination Records
-            </h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Every simulated test attempt across all 4 skills with AI diagnostic band scores and TRF breakdowns.
-            </p>
-          </div>
-          <Link
-            href="/skills/listening"
-            className="inline-flex items-center justify-center gap-2 rounded-none border border-primary bg-primary text-primary-foreground px-4 py-2 text-xs font-semibold hover:bg-primary/90 transition-all shrink-0"
-          >
-            Take New Practice Test <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
+    <div className="flex-1 bg-background text-foreground min-h-0">
+      <div className="relative w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+        <MascotHero
+          scenario="results"
+          eyebrow="Official IELTS record vault"
+          title="My Examination Records"
+          description="Every simulated test attempt across all 4 skills with AI diagnostic band scores and TRF breakdowns."
+          stats={[
+            { label: "Attempts", value: attempts ? attempts.length : loading ? "…" : 0 },
+            {
+              label: "Scored",
+              value: attempts
+                ? attempts.filter((a) => a.status === "COMPLETED" && a.bandScore != null).length
+                : loading
+                  ? "…"
+                  : 0,
+            },
+            {
+              label: "Best band",
+              value: attempts && attempts.some((a) => a.bandScore != null)
+                ? Math.max(...attempts.filter((a) => a.bandScore != null).map((a) => a.bandScore ?? 0)).toFixed(1)
+                : "—",
+            },
+          ]}
+          actions={
+            <ButtonLink href="/skills/listening">
+              Take New Practice Test
+              <ArrowRight data-icon="inline-end" />
+            </ButtonLink>
+          }
+        />
 
         {error && (
           <div className="rounded-none border border-destructive/40 bg-destructive/10 p-6 text-center space-y-3 backdrop-blur-md">

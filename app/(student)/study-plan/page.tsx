@@ -17,6 +17,7 @@ import {
   Target,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { MascotHero } from "@/components/app/mascot"
 import { Input } from "@/components/ui/input"
 import { useSessionUser } from "@/components/user-session-provider"
 import { apiFetch } from "@/lib/api-client"
@@ -234,41 +235,20 @@ export default function StudyPlanPage() {
 
   return (
     <div className="relative min-h-0 bg-background text-foreground">
-      {/* Ambient Lighting Orbs */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-primary/5 blur-[130px]" />
-        <div className="absolute top-1/3 -right-32 h-[480px] w-[480px] rounded-full bg-primary/5 blur-[150px]" />
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
-            backgroundSize: "64px 64px",
-          }}
-        />
-      </div>
-
-      <div className="w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-        {/* Header Hero Banner */}
-        <div className="relative overflow-hidden rounded-none border border-border bg-surface-subtle p-6 sm:p-8 backdrop-blur-2xl shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-subtle px-3 py-1 text-[11px] font-mono tracking-widest text-muted-foreground uppercase">
-              <Sparkles className="size-3.5 text-muted-foreground" />
-              <span>AI Study Planner</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Personalized IELTS Study Plan
-            </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-xl leading-relaxed">
-              Tailored specifically to your Target Band {(user.targetBand ?? 7.0).toFixed(1)}, exam deadline, and priority skill focus.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Button
-              onClick={() => void handleGenerate()}
-              disabled={generating || saving}
-              className="cursor-pointer rounded-none bg-white px-5 py-2.5 text-xs font-medium text-black hover:bg-neutral-200 transition-all shadow-md shrink-0"
-            >
+      <div className="w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+        {/* Header hero: plan summary on the left, planning mascot on the right */}
+        <MascotHero
+          scenario="planning"
+          eyebrow="AI study planner"
+          title="Personalized IELTS Study Plan"
+          description={`Tailored specifically to your Target Band ${(user.targetBand ?? 7.0).toFixed(1)}, exam deadline, and priority skill focus.`}
+          stats={[
+            { label: "Target band", value: (user.targetBand ?? 7.0).toFixed(1) },
+            { label: "Milestones", value: plan.length, hint: `${plan.filter((m) => m.isCompleted).length} completed` },
+            { label: "Focus skill", value: weakestSkill.charAt(0) + weakestSkill.slice(1).toLowerCase(), text: true },
+          ]}
+          actions={
+            <Button onClick={() => void handleGenerate()} disabled={generating || saving}>
               {generating ? (
                 <>
                   <Loader2 className="mr-2 size-3.5 animate-spin" /> Generating…
@@ -280,8 +260,8 @@ export default function StudyPlanPage() {
                 </>
               )}
             </Button>
-          </div>
-        </div>
+          }
+        />
 
         {planError && (
           <div className="rounded-none border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-700 flex items-start gap-2.5">

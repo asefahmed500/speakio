@@ -6,14 +6,12 @@ import {
   AlertCircle,
   ArrowRight,
   ArrowUpRight,
-  Award,
   BookOpen,
   CalendarClock,
   FileText,
   Headphones,
   Mic,
   Target,
-  Trophy,
 } from "lucide-react"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -40,6 +38,7 @@ import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useSessionUser } from "@/components/user-session-provider"
 import { apiFetch } from "@/lib/api-client"
+import { MascotHero } from "@/components/app/mascot"
 
 interface DashboardStats {
   overallBand: number
@@ -149,40 +148,50 @@ export default function DashboardPage() {
   const firstName = user.name.split(" ")[0]
   const targetBand = stats?.targetBand ?? user.targetBand ?? 7.0
   const overallBand = stats?.overallBand ?? 0
-  const targetProgress = Math.min(100, Math.round((overallBand / Math.max(targetBand, 0.5)) * 100))
-  const milestoneProgress =
-    stats && stats.totals.milestonesTotal > 0
-      ? Math.round((stats.totals.milestonesCompleted / stats.totals.milestonesTotal) * 100)
-      : 0
+  const progress = Math.min(100, Math.round((overallBand / Math.max(targetBand, 0.5)) * 100))
+  const weakest = stats?.weakestSkill?.toLowerCase()
+  const nextSkill = weakest === "listening" || weakest === "reading" || weakest === "writing" || weakest === "speaking" ? weakest : "listening"
+  const focusLabel = nextSkill.charAt(0).toUpperCase() + nextSkill.slice(1)
+  const nextLabel = weakest ? `Practice ${focusLabel}` : "Start with Listening"
 
   return (
     <div className="flex-1 bg-background text-foreground min-h-0">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6">
-        {/* Page header */}
-        <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-              Candidate workspace
-            </p>
-            <h1 className="mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-              Candidate Dashboard
-            </h1>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Welcome back, {firstName} · Target Band {targetBand.toFixed(1)}
-              {stats?.examDate ? ` · Exam ${formatDate(stats.examDate)}` : ""}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <ButtonLink href={stats?.weakestSkill ? `/skills/${stats.weakestSkill.toLowerCase()}` : "/skills/listening"} size="lg">
-              Start Practice
-              <ArrowRight data-icon="inline-end" />
-            </ButtonLink>
-            <ButtonLink href="/study-plan" variant="outline" size="lg">
-              <CalendarClock data-icon="inline-start" />
-              Study Plan
-            </ButtonLink>
-          </div>
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-6">
+        {/* Compact page title; the hero card below carries greeting + actions */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1 className="text-base tracking-tight text-foreground">Candidate Dashboard</h1>
+          <p className="text-xs text-muted-foreground">
+            Welcome back, {firstName} · Target Band {targetBand.toFixed(1)}
+            {stats?.examDate ? ` · Exam ${formatDate(stats.examDate)}` : ""}
+          </p>
         </div>
+
+        <MascotHero
+          headingLevel={2}
+          scenario="study"
+          eyebrow="IELTS preparation"
+          title={<>Hi {firstName}, let&apos;s get you ready.</>}
+          description="One clear step at a time. Practice, improve, and reach your target band."
+          stats={[
+            { label: "Current band", value: overallBand > 0 ? overallBand.toFixed(1) : "—" },
+            { label: "Target band", value: targetBand.toFixed(1), hint: `${progress}% of the way there` },
+            { label: "Completed tests", value: stats?.totals.completed ?? 0 },
+            { label: "Next focus", value: focusLabel, text: true },
+          ]}
+          actions={
+            <>
+              <ButtonLink href={`/skills/${nextSkill}`} size="lg">
+                <Target data-icon="inline-start" />
+                {nextLabel}
+                <ArrowRight data-icon="inline-end" />
+              </ButtonLink>
+              <ButtonLink href="/study-plan" variant="outline" size="lg">
+                <CalendarClock data-icon="inline-start" />
+                Study Plan
+              </ButtonLink>
+            </>
+          }
+        />
 
         {error && (
           <Alert variant="destructive">
@@ -201,99 +210,6 @@ export default function DashboardPage() {
             </AlertAction>
           </Alert>
         )}
-
-        {/* KPI row */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                <Trophy className="size-3.5" aria-hidden /> Overall Band
-              </CardTitle>
-              <CardAction>
-                <Badge variant="outline">Target {targetBand.toFixed(1)}</Badge>
-              </CardAction>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              <span className="font-mono text-3xl font-semibold tabular-nums">
-                {bandOrDash(stats?.overallBand)}
-              </span>
-              <Progress value={targetProgress} aria-label={`${targetProgress}% of target band`} />
-              <p className="text-[11px] text-muted-foreground">
-                {overallBand > 0
-                  ? `${targetProgress}% of your target band`
-                  : "Complete a test to establish your band"}
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                <Target className="size-3.5" aria-hidden /> Tests Completed
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              {loading && !stats ? (
-                <Skeleton className="h-9 w-16" />
-              ) : (
-                <span className="font-mono text-3xl font-semibold tabular-nums">
-                  {stats?.totals.completed ?? 0}
-                </span>
-              )}
-              <p className="text-[11px] text-muted-foreground">
-                {stats?.totals.attempts ?? 0} attempts started across all skills
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                <Award className="size-3.5" aria-hidden /> Certificates
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              {loading && !stats ? (
-                <Skeleton className="h-9 w-16" />
-              ) : (
-                <span className="font-mono text-3xl font-semibold tabular-nums">
-                  {stats?.totals.certificates ?? 0}
-                </span>
-              )}
-              <p className="text-[11px] text-muted-foreground">
-                {stats?.activeCertificate
-                  ? `Active: ${stats.activeCertificate.certificateNumber}`
-                  : "Score all four skills to earn one"}
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                <CalendarClock className="size-3.5" aria-hidden /> Milestones
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              {loading && !stats ? (
-                <Skeleton className="h-9 w-16" />
-              ) : (
-                <span className="font-mono text-3xl font-semibold tabular-nums">
-                  {stats?.totals.milestonesCompleted ?? 0}
-                  <span className="text-base text-muted-foreground">
-                    /{stats?.totals.milestonesTotal ?? 0}
-                  </span>
-                </span>
-              )}
-              <Progress value={milestoneProgress} aria-label={`${milestoneProgress}% of study milestones`} />
-              <p className="text-[11px] text-muted-foreground">
-                {stats?.weakestSkill
-                  ? `Weakest skill: ${stats.weakestSkill.toLowerCase()}`
-                  : "Study planner milestones complete"}
-              </p>
-            </CardContent>
-          </Card>
-        </div>
 
         {/* Practice modules */}
         <section className="flex flex-col gap-3">
